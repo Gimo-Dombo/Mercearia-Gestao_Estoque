@@ -1,0 +1,8 @@
+/* Estilos similares ao estoque.css adaptados para fornecedores */
+.suppliers-table { width: 100%; border-collapse: collapse; }
+.suppliers-table th, .suppliers-table td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+.status-badge { padding: 4px 8px; border-radius: 12px; font-size: 12px; }
+.status-ativo { background: #d4edda; color: #155724; }
+.status-inativo { background: #f8d7da; color: #721c24; }
+.status-ocioso { background: #fff3cd; color: #856404; }
+.status-novo { background: #cce7ff; color: #004085; }

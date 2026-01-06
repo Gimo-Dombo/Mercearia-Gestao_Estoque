@@ -1,0 +1,431 @@
+<?php
+session_start();
+require 'db.php';
+require 'auth.php';
+
+// Verificar se o usuário é administrador
+if ($_SESSION['nivel_acesso'] !== 'admin') {
+    header("Location: acesso_negado.php");
+    exit();
+}
+
+// Paginação
+$pagina = isset($_GET['pagina']) ? (int)$_GET['pagina'] : 1;
+$por_pagina = 10;
+$offset = ($pagina - 1) * $por_pagina;
+
+// Filtros
+$filtro = isset($_GET['filtro']) ? $mysqli->real_escape_string($_GET['filtro']) : '';
+$categoria_id = isset($_GET['categoria_id']) ? (int)$_GET['categoria_id'] : '';
+$nivel_alerta = isset($_GET['nivel_alerta']) ? $mysqli->real_escape_string($_GET['nivel_alerta']) : '';
+
+// Consulta produtos com estoque baixo
+$query = "SELECT SQL_CALC_FOUND_ROWS 
+            p.id, p.nome, p.descricao, p.preco_venda, p.quantidade_estoque,
+            p.estoque_minimo, p.data_validade, c.nome as categoria_nome,
+            (p.quantidade_estoque / p.estoque_minimo) * 100 as percentual_estoque,
+            CASE 
+                WHEN p.quantidade_estoque = 0 THEN 'critico'
+                WHEN p.quantidade_estoque <= p.estoque_minimo THEN 'baixo'
+                WHEN p.quantidade_estoque <= p.estoque_minimo * 1.5 THEN 'alerta'
+                ELSE 'normal'
+            END as nivel_alerta
+          FROM produtos p
+          LEFT JOIN categorias c ON p.categoria_id = c.id
+          WHERE p.ativo = 1
+          AND (p.quantidade_estoque <= p.estoque_minimo * 1.5 OR p.quantidade_estoque = 0)";
+
+$params = [];
+$types = '';
+
+if ($filtro) {
+    $query .= " AND (p.nome LIKE ? OR p.descricao LIKE ?)";
+    $params = array_merge($params, ["%$filtro%", "%$filtro%"]);
+    $types .= 'ss';
+}
+
+if ($categoria_id) {
+    $query .= " AND p.categoria_id = ?";
+    $params[] = $categoria_id;
+    $types .= 'i';
+}
+
+if ($nivel_alerta) {
+    $query .= " AND CASE 
+                WHEN p.quantidade_estoque = 0 THEN 'critico'
+                WHEN p.quantidade_estoque <= p.estoque_minimo THEN 'baixo'
+                WHEN p.quantidade_estoque <= p.estoque_minimo * 1.5 THEN 'alerta'
+                ELSE 'normal'
+            END = ?";
+    $params[] = $nivel_alerta;
+    $types .= 's';
+}
+
+$query .= " ORDER BY p.quantidade_estoque ASC, nivel_alerta DESC LIMIT $offset, $por_pagina";
+
+$stmt = $mysqli->prepare($query);
+if (!empty($params)) {
+    $stmt->bind_param($types, ...$params);
+}
+$stmt->execute();
+$produtos = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+
+// Total de produtos para paginação
+$total_produtos = $mysqli->query("SELECT FOUND_ROWS()")->fetch_row()[0];
+$total_paginas = ceil($total_produtos / $por_pagina);
+
+// Categorias para filtro
+$categorias = $mysqli->query("SELECT id, nome FROM categorias WHERE ativo = 1 ORDER BY nome")->fetch_all(MYSQLI_ASSOC);
+
+// Estatísticas
+$stats = [
+    'total_baixo' => $total_produtos,
+    'total_critico' => $mysqli->query("SELECT COUNT(*) FROM produtos WHERE quantidade_estoque = 0 AND ativo = 1")->fetch_row()[0],
+    'total_alerta' => $mysqli->query("SELECT COUNT(*) FROM produtos WHERE quantidade_estoque > 0 AND quantidade_estoque <= estoque_minimo AND ativo = 1")->fetch_row()[0],
+    'total_atencao' => $mysqli->query("SELECT COUNT(*) FROM produtos WHERE quantidade_estoque > estoque_minimo AND quantidade_estoque <= estoque_minimo * 1.5 AND ativo = 1")->fetch_row()[0],
+    'valor_reposicao' => $mysqli->query("SELECT COALESCE(SUM(preco_venda * (estoque_minimo - quantidade_estoque)), 0) FROM produtos WHERE quantidade_estoque < estoque_minimo AND ativo = 1")->fetch_row()[0]
+];
+?>
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estoque Baixo - Sistema Mercearia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        <?php include 'css/dashboard_improved.css'; ?>
+        
+        .alerta-critico {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .alerta-baixo {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .alerta-atencao {
+            background: linear-gradient(135deg, #d1edff 0%, #a8e6ff 100%);
+            color: #004085;
+            border: 1px solid #a8e6ff;
+        }
+        
+        .progress-bar-estoque {
+            width: 100%;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 0.5rem 0;
+        }
+        
+        .progress-fill-estoque {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+        
+        .progress-critico { background: var(--danger-color); }
+        .progress-baixo { background: var(--warning-color); }
+        .progress-atencao { background: var(--info-color); }
+        .progress-normal { background: var(--success-color); }
+        
+        .btn-repor {
+            background: var(--gradient-success);
+            color: white;
+        }
+        
+        .btn-pedido {
+            background: var(--gradient-primary);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <?php include 'includes/header_admin1.php'; ?>
+    
+    <div class="container">
+        <div class="page-header">
+            <h1><i class="fas fa-exclamation-triangle"></i> Estoque Baixo</h1>
+            <div class="header-actions">
+                <a href="relatorios_produtos.php" class="btn btn-outline">
+                    <i class="fas fa-arrow-left"></i> Voltar
+                </a>
+                <button onclick="exportarRelatorio()" class="btn btn-secondary">
+                    <i class="fas fa-download"></i> Exportar
+                </button>
+                <button onclick="criarPedidoReposicao()" class="btn btn-primary">
+                    <i class="fas fa-cart-plus"></i> Pedido de Reposição
+                </button>
+            </div>
+        </div>
+
+        <!-- Estatísticas -->
+        <div class="grid grid-cols-4 metrics-grid">
+            <div class="card card-metric">
+                <div class="card-metric-icon" style="background: var(--gradient-warning);">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="card-metric-content">
+                    <div class="card-metric-label">Total em Alerta</div>
+                    <div class="card-metric-value"><?= $stats['total_baixo'] ?></div>
+                    <div class="card-metric-detail">
+                        <small>Produtos com estoque baixo</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card card-metric">
+                <div class="card-metric-icon" style="background: var(--gradient-danger);">
+                    <i class="fas fa-times-circle"></i>
+                </div>
+                <div class="card-metric-content">
+                    <div class="card-metric-label">Estoque Crítico</div>
+                    <div class="card-metric-value"><?= $stats['total_critico'] ?></div>
+                    <div class="card-metric-detail">
+                        <small>Produtos sem estoque</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card card-metric">
+                <div class="card-metric-icon" style="background: var(--gradient-warning);">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="card-metric-content">
+                    <div class="card-metric-label">Estoque Baixo</div>
+                    <div class="card-metric-value"><?= $stats['total_alerta'] ?></div>
+                    <div class="card-metric-detail">
+                        <small>Abaixo do mínimo</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card card-metric">
+                <div class="card-metric-icon" style="background: var(--gradient-info);">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <div class="card-metric-content">
+                    <div class="card-metric-label">Valor Reposição</div>
+                    <div class="card-metric-value"><?= number_format($stats['valor_reposicao'], 2, ',', '.') ?> MZN</div>
+                    <div class="card-metric-detail">
+                        <small>Para repor estoque mínimo</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filtros -->
+        <div class="card card-lg">
+            <div class="card-header">
+                <div class="card-title">
+                    <i class="fas fa-filter"></i> Filtros
+                </div>
+            </div>
+            <div class="card-body">
+                <form method="GET" class="filter-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" name="filtro" placeholder="Buscar por nome ou descrição" 
+                                   value="<?= htmlspecialchars($filtro) ?>">
+                        </div>
+                        <div class="form-group">
+                            <select name="categoria_id">
+                                <option value="">Todas as categorias</option>
+                                <?php foreach ($categorias as $categoria): ?>
+                                    <option value="<?= $categoria['id'] ?>" <?= $categoria_id == $categoria['id'] ? 'selected' : '' ?>>
+                                        <?= htmlspecialchars($categoria['nome']) ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <select name="nivel_alerta">
+                                <option value="">Todos os níveis</option>
+                                <option value="critico" <?= $nivel_alerta == 'critico' ? 'selected' : '' ?>>Crítico</option>
+                                <option value="baixo" <?= $nivel_alerta == 'baixo' ? 'selected' : '' ?>>Baixo</option>
+                                <option value="alerta" <?= $nivel_alerta == 'alerta' ? 'selected' : '' ?>>Atenção</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-search"></i> Filtrar
+                        </button>
+                        <a href="estoque_baixo.php" class="btn btn-outline">Limpar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Tabela de Produtos com Estoque Baixo -->
+        <div class="card card-table">
+            <div class="card-header">
+                <div class="card-title">
+                    <i class="fas fa-list"></i> Lista de Produtos com Estoque Baixo
+                </div>
+                <div class="card-actions">
+                    <span class="pagination-info">
+                        <?= $total_produtos ?> produto(s) encontrado(s)
+                    </span>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Produto</th>
+                            <th>Categoria</th>
+                            <th>Estoque Atual</th>
+                            <th>Mínimo</th>
+                            <th>Nível</th>
+                            <th>Reposição</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php if (empty($produtos)): ?>
+                            <tr>
+                                <td colspan="9" class="empty-state">
+                                    <i class="fas fa-check-circle"></i>
+                                    <h3>Nenhum produto com estoque baixo</h3>
+                                    <p>Todos os produtos estão com estoque adequado.</p>
+                                </td>
+                            </tr>
+                        <?php else: ?>
+                            <?php foreach ($produtos as $produto): ?>
+                            <tr>
+                                <td>#<?= $produto['id'] ?></td>
+                                <td>
+                                    <div class="product-info-small">
+                                        <strong><?= htmlspecialchars($produto['nome']) ?></strong>
+                                        <?php if ($produto['descricao']): ?>
+                                            <small><?= htmlspecialchars(substr($produto['descricao'], 0, 50)) ?>...</small>
+                                        <?php endif; ?>
+                                    </div>
+                                </td>
+                                <td><?= htmlspecialchars($produto['categoria_nome']) ?></td>
+                                <td>
+                                    <strong><?= $produto['quantidade_estoque'] ?> uni</strong>
+                                </td>
+                                <td><?= $produto['estoque_minimo'] ?> uni</td>
+                                <td>
+                                    <div class="progress-bar-estoque">
+                                        <?php
+                                        $percentual = min(100, ($produto['quantidade_estoque'] / $produto['estoque_minimo']) * 100);
+                                        $progress_class = '';
+                                        
+                                        if ($produto['quantidade_estoque'] == 0) {
+                                            $progress_class = 'progress-critico';
+                                        } elseif ($produto['quantidade_estoque'] <= $produto['estoque_minimo']) {
+                                            $progress_class = 'progress-baixo';
+                                        } else {
+                                            $progress_class = 'progress-atencao';
+                                        }
+                                        ?>
+                                        <div class="progress-fill-estoque <?= $progress_class ?>" 
+                                             style="width: <?= $percentual ?>%"></div>
+                                    </div>
+                                    <small><?= number_format($percentual, 1) ?>% do mínimo</small>
+                                </td>
+                                <td>
+                                    <?php
+                                    $reposicao = max(0, $produto['estoque_minimo'] - $produto['quantidade_estoque']);
+                                    if ($reposicao > 0) {
+                                        echo "<strong>{$reposicao} uni</strong>";
+                                    } else {
+                                        echo "<span class='text-muted'>-</span>";
+                                    }
+                                    ?>
+                                </td>
+                                <td>
+                                    <?php if ($produto['nivel_alerta'] == 'critico'): ?>
+                                        <span class="status-badge alerta-critico">
+                                            <i class="fas fa-times-circle"></i> Crítico
+                                        </span>
+                                    <?php elseif ($produto['nivel_alerta'] == 'baixo'): ?>
+                                        <span class="status-badge alerta-baixo">
+                                            <i class="fas fa-exclamation-triangle"></i> Baixo
+                                        </span>
+                                    <?php else: ?>
+                                        <span class="status-badge alerta-atencao">
+                                            <i class="fas fa-info-circle"></i> Atenção
+                                        </span>
+                                    <?php endif; ?>
+                                </td>
+                                <td>
+                                    <div class="action-buttons-produto">
+                                        <a href="editar_produto.php?id=<?= $produto['id'] ?>" class="btn-icon" title="Editar">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <button type="button" class="btn-icon btn-repor" title="Repor Estoque"
+                                                onclick="reporEstoque(<?= $produto['id'] ?>, '<?= htmlspecialchars($produto['nome']) ?>')">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                        <button type="button" class="btn-icon btn-pedido" title="Criar Pedido"
+                                                onclick="criarPedidoProduto(<?= $produto['id'] ?>, '<?= htmlspecialchars($produto['nome']) ?>')">
+                                            <i class="fas fa-cart-plus"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Paginação -->
+        <?php if ($total_paginas > 1): ?>
+        <div class="pagination">
+            <?php if ($pagina > 1): ?>
+            <a href="?<?= http_build_query(array_merge($_GET, ['pagina' => $pagina - 1])) ?>" class="btn btn-outline">
+                <i class="fas fa-chevron-left"></i> Anterior
+            </a>
+            <?php endif; ?>
+            
+            <span class="pagination-info">
+                Página <?= $pagina ?> de <?= $total_paginas ?>
+            </span>
+            
+            <?php if ($pagina < $total_paginas): ?>
+            <a href="?<?= http_build_query(array_merge($_GET, ['pagina' => $pagina + 1])) ?>" class="btn btn-outline">
+                Próxima <i class="fas fa-chevron-right"></i>
+            </a>
+            <?php endif; ?>
+        </div>
+        <?php endif; ?>
+    </div>
+
+    <script>
+        function exportarRelatorio() {
+            alert('Exportando relatório de estoque baixo...');
+        }
+        
+        function criarPedidoReposicao() {
+            if (confirm('Deseja criar um pedido de reposição para todos os produtos com estoque baixo?')) {
+                alert('Pedido de reposição criado com sucesso!');
+            }
+        }
+        
+        function reporEstoque(id, nome) {
+            const quantidade = prompt(`Quantas unidades deseja adicionar ao estoque de "${nome}"?`);
+            if (quantidade && !isNaN(quantidade) && quantidade > 0) {
+                alert(`Estoque de ${nome} atualizado com +${quantidade} unidades`);
+            }
+        }
+        
+        function criarPedidoProduto(id, nome) {
+            if (confirm(`Criar pedido de compra para o produto "${nome}"?`)) {
+                alert(`Pedido criado para ${nome}`);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🍽️ Restaurante & Bar - Gerenciamento de Cardápio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="../CSS/estilo3a.css">
+  <link rel="stylesheet" href="../CSS/toast.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1 class="logo">
+          <i class="fas fa-utensils"></i>
+          <span class="logo-text">Restaurante & Bar</span>
+        </h1>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <ul>
+          <li>
+            <a href="#" class="nav-link active">
+              <i class="fas fa-home"></i>
+              <span class="nav-text">Início</span>
+            </a>
+          </li>
+          <li>
+            <a href="#menu-section" class="nav-link">
+              <i class="fas fa-book-open"></i>
+              <span class="nav-text">Cardápio</span>
+            </a>
+          </li>
+          <li>
+            <a href="#bar-section" class="nav-link">
+              <i class="fas fa-glass-martini-alt"></i>
+              <span class="nav-text">Bar</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link">
+              <i class="fas fa-shopping-cart"></i>
+              <span class="nav-text">Pedidos</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link">
+              <i class="fas fa-map-marker-alt"></i>
+              <span class="nav-text">Localização</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link">
+              <i class="fas fa-phone"></i>
+              <span class="nav-text">Contato</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link">
+              <i class="fas fa-user"></i>
+              <span class="nav-text">Minha Conta</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <button class="theme-toggle">
+          <i class="fas fa-moon"></i>
+          <span>Tema Escuro</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="main-header">
+        <button class="menu-toggle">
+          <i class="fas fa-bars"></i>
+        </button>
+        <h2 class="page-title">Gerenciamento de Cardápio</h2>
+        <div class="user-profile">
+          <span class="user-name">Administrador</span>
+          <div class="user-avatar">
+            <i class="fas fa-user-circle"></i>
+          </div>
+        </div>
+      </header>
+
+      <div class="content-wrapper">
+        <!-- Toast Notification Container -->
+        <div id="toast-container"></div>
+
+        <!-- Dashboard Cards -->
+        <div class="dashboard-cards">
+          <div class="card stat-card">
+            <div class="card-icon bg-primary">
+              <i class="fas fa-utensils"></i>
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">Itens no Cardápio</h3>
+              <p class="card-value" id="menu-count">0</p>
+            </div>
+          </div>
+          
+          <div class="card stat-card">
+            <div class="card-icon bg-secondary">
+              <i class="fas fa-glass-martini-alt"></i>
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">Itens no Bar</h3>
+              <p class="card-value" id="bar-count">0</p>
+            </div>
+          </div>
+          
+          <div class="card stat-card">
+            <div class="card-icon bg-success">
+              <i class="fas fa-star"></i>
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">Destaques</h3>
+              <p class="card-value" id="featured-count">0</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Menu Management Section -->
+        <section id="menu-section" class="management-section">
+          <div class="section-header">
+            <h3 class="section-title">
+              <i class="fas fa-book-open"></i>
+              Gerenciamento do Cardápio
+            </h3>
+            <button class="btn btn-primary toggle-form-btn" data-target="menu-form">
+              <i class="fas fa-plus"></i> Adicionar Item
+            </button>
+          </div>
+
+          <!-- Add Menu Item Form (Collapsible) -->
+          <div id="menu-form" class="collapsible-form" style="display: none;">
+            <form id="formCardapioDia" class="card-form" enctype="multipart/form-data">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="menu-category">Categoria</label>
+                  <select id="menu-category" name="categoria" required>
+                    <option value="">Selecione uma categoria</option>
+                    <option value="Entrada">Entradas</option>
+                    <option value="Prato Principal">Pratos Principais</option>
+                    <option value="Lanche/Sanduíche">Lanches/Sanduíches</option>
+                    <option value="Sobremesa">Sobremesas</option>
+                    <option value="Bebida">Bebidas</option>
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label for="menu-name">Nome do Item</label>
+                  <input type="text" id="menu-name" name="nome" placeholder="Ex: Feijoada Completa" required>
+                </div>
+                
+                <div class="form-group">
+                  <label for="menu-price">Preço (MZN)</label>
+                  <input type="number" id="menu-price" name="preco" step="0.01" min="0" placeholder="0.00" required>
+                </div>
+                
+                <div class="form-group">
+                  <label for="menu-image">Imagem do Item</label>
+                  <div class="file-upload">
+                    <label for="menu-image" class="file-label">
+                      <i class="fas fa-camera"></i>
+                      <span id="menu-image-name">Selecionar imagem...</span>
+                    </label>
+                    <input type="file" id="menu-image" name="imagem" accept="image/*" required>
+                  </div>
+                </div>
+                
+                <div class="form-group full-width">
+                  <label for="menu-description">Descrição</label>
+                  <textarea id="menu-description" name="descricao" rows="3" placeholder="Descreva o item..." required></textarea>
+                </div>
+                
+                <div class="form-group full-width form-actions">
+                  <button type="button" class="btn btn-secondary cancel-btn">Cancelar</button>
+                  <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Salvar Item
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Menu Items List -->
+          <div class="items-list" id="lista_cardapio">
+            <!-- Items will be loaded dynamically -->
+            <div class="loading-spinner">
+              <i class="fas fa-spinner fa-spin"></i>
+              <span>Carregando itens...</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bar Management Section -->
+        <section id="bar-section" class="management-section">
+          <div class="section-header">
+            <h3 class="section-title">
+              <i class="fas fa-glass-martini-alt"></i>
+              Gerenciamento do Bar
+            </h3>
+            <button class="btn btn-primary toggle-form-btn" data-target="bar-form">
+              <i class="fas fa-plus"></i> Adicionar Bebida
+            </button>
+          </div>
+
+          <!-- Add Bar Item Form (Collapsible) -->
+          <div id="bar-form" class="collapsible-form" style="display: none;">
+            <form id="formCardapioBar" class="card-form" enctype="multipart/form-data">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="bar-category">Categoria</label>
+                  <select id="bar-category" name="categoria" required>
+                    <option value="">Selecione uma categoria</option>
+                    <option value="Cocktail Clássico">Cocktails Clássicos</option>
+                    <option value="Cocktail Especial">Cocktails Especiais</option>
+                    <option value="Cerveja">Cervejas</option>
+                    <option value="Vinho">Vinhos</option>
+                    <option value="Destilado">Destilados</option>
+                    <option value="Shot">Shots</option>
+                    <option value="Sem Álcool">Sem Álcool</option>
+                    <option value="Combo">Combos</option>
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label for="bar-name">Nome da Bebida</label>
+                  <input type="text" id="bar-name" name="nome" placeholder="Ex: Caipirinha de Limão" required>
+                </div>
+                
+                <div class="form-group">
+                  <label for="bar-price">Preço (MZN)</label>
+                  <input type="number" id="bar-price" name="preco" step="0.01" min="0" placeholder="0.00" required>
+                </div>
+                
+                <div class="form-group">
+                  <label for="bar-image">Imagem da Bebida</label>
+                  <div class="file-upload">
+                    <label for="bar-image" class="file-label">
+                      <i class="fas fa-camera"></i>
+                      <span id="bar-image-name">Selecionar imagem...</span>
+                    </label>
+                    <input type="file" id="bar-image" name="imagem" accept="image/*" required>
+                  </div>
+                </div>
+                
+                <div class="form-group full-width">
+                  <label for="bar-description">Descrição</label>
+                  <textarea id="bar-description" name="descricao" rows="3" placeholder="Descreva a bebida..." required></textarea>
+                </div>
+                
+                <div class="form-group full-width form-actions">
+                  <button type="button" class="btn btn-secondary cancel-btn">Cancelar</button>
+                  <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Salvar Bebida
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Bar Items List -->
+          <div class="items-list" id="lista_bar">
+            <!-- Items will be loaded dynamically -->
+            <div class="loading-spinner">
+              <i class="fas fa-spinner fa-spin"></i>
+              <span>Carregando bebidas...</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Edit Modal (Hidden by default) -->
+        <div id="edit-modal" class="modal">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h4 class="modal-title">Editar Item</h4>
+              <button class="modal-close">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+            
+            <div class="modal-body">
+              <form id="edit-form" enctype="multipart/form-data">
+                <input type="hidden" id="edit-id" name="id">
+                <input type="hidden" id="edit-type" name="type">
+                
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="edit-category">Categoria</label>
+                    <select id="edit-category" name="categoria" required></select>
+                  </div>
+                  
+                  <div class="form-group">
+                    <label for="edit-name">Nome</label>
+                    <input type="text" id="edit-name" name="nome" required>
+                  </div>
+                  
+                  <div class="form-group">
+                    <label for="edit-price">Preço (MZN)</label>
+                    <input type="number" id="edit-price" name="preco" step="0.01" min="0" required>
+                  </div>
+                  
+                  <div class="form-group">
+                    <label for="edit-image">Imagem</label>
+                    <div class="file-upload">
+                      <label for="edit-image" class="file-label">
+                        <i class="fas fa-camera"></i>
+                        <span id="edit-image-name">Manter imagem atual</span>
+                      </label>
+                      <input type="file" id="edit-image" name="imagem" accept="image/*">
+                    </div>
+                    <div class="current-image-preview" id="current-image-preview"></div>
+                  </div>
+                  
+                  <div class="form-group full-width">
+                    <label for="edit-description">Descrição</label>
+                    <textarea id="edit-description" name="descricao" rows="3" required></textarea>
+                  </div>
+                  
+                  <div class="form-group">
+                    <label for="edit-active">Status</label>
+                    <select id="edit-active" name="ativo" required>
+                      <option value="1">Ativo</option>
+                      <option value="0">Inativo</option>
+                    </select>
+                  </div>
+                  
+                  <div class="form-group">
+                    <label for="edit-featured">Destaque</label>
+                    <select id="edit-featured" name="destaque" required>
+                      <option value="0">Normal</option>
+                      <option value="1">Destaque</option>
+                    </select>
+                  </div>
+                </div>
+                
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-danger" id="delete-btn">
+                    <i class="fas fa-trash"></i> Excluir Item
+                  </button>
+                  <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Salvar Alterações
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="../JS/cardapio1.js"></script>
+  <script src="../JS/toast.js"></script>
+</body>
+</html>

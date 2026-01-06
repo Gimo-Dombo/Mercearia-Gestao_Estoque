@@ -1,0 +1,378 @@
+/* ==============================================
+   VARIÁVEIS E CONFIGURAÇÕES GLOBAIS
+   ============================================== */
+:root {
+  --card-radius: 8px;
+  --transition-speed: 0.2s;
+  --shadow-light: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ==============================================
+   COMPONENTE PRINCIPAL DE MESAS
+   ============================================== */
+.tables-card {
+  position: relative;
+}
+
+/* ==============================================
+   CABEÇALHO E CONTROLES
+   ============================================== */
+.header-badges {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.tables-controls {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.search-box {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 200px;
+  max-width: 300px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 0.5rem 1rem 0.5rem 2rem;
+  border: 1px solid var(--border-color, #ddd);
+  border-radius: 20px;
+  transition: border-color var(--transition-speed);
+}
+
+.search-box input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.search-box i {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gray-color);
+  pointer-events: none;
+}
+
+/* ==============================================
+   GRADE DE MESAS
+   ============================================== */
+.tables-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.table-item {
+  background-color: var(--card-bg, white);
+  border-radius: var(--card-radius);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-shadow: var(--shadow-light);
+  transition: all var(--transition-speed) ease;
+  border-top: 3px solid transparent;
+  cursor: pointer;
+}
+
+.table-item:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* ==============================================
+   INFORMAÇÕES DA MESA
+   ============================================== */
+.table-number {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-dark, #333);
+}
+
+.table-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.table-status {
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.table-time,
+.table-client,
+.table-capacity {
+  font-size: 0.85rem;
+  color: var(--text-gray, #666);
+}
+
+.table-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+/* ==============================================
+   STATUS DAS MESAS (SEMÂNTICA DE CORES)
+   ============================================== */
+.status-ocupada {
+  border-top-color: var(--status-danger, #e74c3c);
+}
+
+.status-reservada {
+  border-top-color: var(--status-warning, #f39c12);
+}
+
+.status-livre {
+  border-top-color: var(--status-success, #2ecc71);
+}
+
+/* ==============================================
+   MODAL DE DETALHES
+   ============================================== */
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-label {
+  font-size: 0.85rem;
+  color: var(--text-gray);
+  margin-bottom: 0.25rem;
+}
+
+.detail-value {
+  font-weight: 500;
+}
+
+/* ==============================================
+   SEÇÕES DE PEDIDOS E HISTÓRICO
+   ============================================== */
+.orders-section,
+.history-section {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.section-title {
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.orders-list,
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  border-radius: var(--card-radius);
+  background-color: var(--bg-light, #f9f9f9);
+  transition: background-color var(--transition-speed);
+}
+
+.order-id {
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.order-status {
+  padding: 0.25rem 0.5rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  text-transform: capitalize;
+  font-weight: 500;
+}
+
+/* Status dos pedidos */
+.order-status.aberto {
+  background-color: var(--status-primary-light, rgba(52, 152, 219, 0.1));
+  color: var(--status-primary);
+}
+
+.order-status.preparando {
+  background-color: var(--status-warning-light, rgba(241, 196, 15, 0.1));
+  color: var(--status-warning);
+}
+
+.order-status.pronto {
+  background-color: var(--status-success-light, rgba(46, 204, 113, 0.1));
+  color: var(--status-success);
+}
+
+.order-status.entregue {
+  background-color: var(--status-purple-light, rgba(155, 89, 182, 0.1));
+  color: var(--status-purple, #9b59b6);
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px dashed var(--border-color);
+}
+
+.history-action {
+  text-transform: capitalize;
+  font-weight: 500;
+}
+
+.history-action.ocupada {
+  color: var(--status-danger);
+}
+
+.history-action.reservada {
+  color: var(--status-warning);
+}
+
+.history-action.liberada {
+  color: var(--status-success);
+}
+
+/* ==============================================
+   MODAL DE CLIENTE
+   ============================================== */
+.search-client {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.search-results {
+  max-height: 200px;
+  overflow-y: auto;
+  margin-top: 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--card-radius);
+  padding: 0.5rem;
+}
+
+.client-result {
+  padding: 0.75rem 0.5rem;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background-color var(--transition-speed);
+}
+
+.client-result:hover {
+  background-color: var(--bg-hover, #f5f5f5);
+}
+
+.client-name {
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.client-phone {
+  font-size: 0.85rem;
+  color: var(--text-gray);
+}
+
+/* ==============================================
+   ESTADOS E FEEDBACK
+   ============================================== */
+.no-results,
+.no-history {
+  text-align: center;
+  padding: 1rem;
+  color: var(--text-gray);
+  font-style: italic;
+}
+
+/* ==============================================
+   ALERTAS/TOASTS
+   ============================================== */
+.alert {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  padding: 1rem 1.5rem;
+  border-radius: var(--card-radius);
+  color: white;
+  z-index: 3000;
+  box-shadow: var(--shadow-hover);
+  animation: slideIn 0.3s ease-out;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.alert-success {
+  background-color: var(--status-success);
+}
+
+.alert-error {
+  background-color: var(--status-danger);
+}
+
+.alert i {
+  font-size: 1.25rem;
+}
+
+/* ==============================================
+   DARK MODE OVERRIDES
+   ============================================== */
+body.dark-mode {
+  --card-bg: #2d2d2d;
+  --text-dark: #f0f0f0;
+  --text-gray: #aaa;
+  --border-color: #444;
+  --bg-light: #333;
+  --bg-hover: #444;
+}
+
+/* ==============================================
+   ANIMAÇÕES
+   ============================================== */
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* ==============================================
+   RESPONSIVIDADE
+   ============================================== */
+@media (max-width: 768px) {
+  .tables-controls {
+    flex-direction: column;
+  }
+  
+  .search-box {
+    max-width: 100%;
+  }
+  
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+}

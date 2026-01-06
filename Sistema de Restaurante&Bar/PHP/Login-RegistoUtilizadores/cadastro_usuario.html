@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastro de Usuário</title>
+  <link rel="stylesheet" href="../../CSS/cadastro.css">
+  <link rel="stylesheet" href="../../CSS/cadastro1.css">
+  
+
+</head>
+<body>
+  <h1>Cadastro de Usuário</h1>
+  <form method="post" action="cadastro_usuario1.php">
+    <label>
+      Nome Completo:
+      <input type="text" name="nome" required placeholder="Ex: Jimo Dombo">
+    </label>
+
+    <label for="usuario">  Nome do Usuario </label>
+    <input type="text" name="usuario" required placeholder="Ex: jimo.Dombo" pattern="[a-zA-Z0-9._-]{3,}" title="O nome de usuário deve ter pelo menos 3 caracteres alfanuméricos, incluindo pontos, traços e sublinhados.">
+
+    <label for="data_nascimento"> Data de Nascimento </label>
+    <input type="date" name="data_nascimento" required placeholder="Ex: 2000-01-01" pattern="\d{4}-\d{2}-\d{2}" title="Formato: AAAA-MM-DD">
+
+    <label for="celular"> Celular </label>
+    <input type="text" name="celular" required placeholder="Ex: 84 1234-5678"  title="Formato: 84 1234 5678">
+   
+    <label for="bairro"> Bairro </label>
+    <input type="text" name="bairro" required placeholder="Ex: Bairro do Jimo" pattern="[a-zA-Z0-9\s]{3,}" title="O nome do bairro deve ter pelo menos 3 caracteres alfanuméricos.">
+
+    <label for="nuit"> NUIT </label>
+    <input type="text" name="nuit" required placeholder="Ex: 123456789" pattern="\d{9}" title="O NUIT deve ter exatamente 9 dígitos.">
+
+    <label for="cartao_saude"> Numero de Cartão de Saúde </label>
+    <input type="text" name="cartao_saude" required placeholder="Ex: 123456789" pattern="\d{9}" title="O número do cartão de saúde deve ter exatamente 9 dígitos.">
+   
+    <label>
+      E‑mail:
+      <input type="email" name="email" required placeholder="usuario@exemplo.com">
+    </label>
+
+    <label>
+      Senha:
+      <input type="password" name="senha" required minlength="6" placeholder="********">
+    </label>
+
+    <label>
+      Cargo:
+      <select name="cargo" required>
+        <option value="">-- Selecione o Cargo --</option>
+        <option value="administrador">Administrador</option>
+        <option value="patrao">Patrão</option>
+        <option value="gerente">Gerente</option>
+        <option value="funcionario-plus">Funcionário‑Plus</option>
+        <option value="funcionario-balcao">Funcionário‑Balcão</option>
+        <option value="funcionario-interacao">Funcionário‑Interação</option>
+                <option value="outros"> Departamento de RH </option>
+        <option value="outros">Outros</option>
+        <option value="outros">Departamento de TI</option>  
+
+      </select>
+    </label>
+
+    <label class="checkbox-group">
+      <input type="checkbox" name="modo_gerente" value="1">
+      Ativar modo gerente (apenas para gerente e funcionário‑plus)
+    </label>
+
+    <div class="actions">
+      <button type="submit">Cadastrar Usuário</button>
+      <p>Já tem uma conta? <a href="login.html">Faça login</a></p>
+      <p>Voltar ao <a href="index.html">Início</a></p>  
+      <p>Ou</p> 
+      <p>Voltar ao <a href="index.html">Menu Principal</a></p>
+    </div>
+    <p style="text-align: center; color: #555;">Versão 1.0.0</p>
+    <p style="text-align: center; color: #555;">Desenvolvido por Jimo Dombo</p> 
+  </div>
+  </label>  
+  </label>
+
+  </form>
+</body>
+</html>

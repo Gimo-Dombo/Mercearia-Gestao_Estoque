@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FashionHub - Moda, Beleza & Estilo</title>
+    <link rel="stylesheet" href="styles/main2.css">
+    <link rel="stylesheet" href="styles/auth.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/8.4.5/swiper-bundle.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/8.4.5/swiper-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script src="scripts/utils.js"></script>
+</head>
+<body>
+    <!-- Header/Navbar -->
+    <header class="header">
+        <div class="container">
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="logo">
+                <a href="index.html">
+                    <h1><i class="fas fa-crown"></i> FashionHub</h1>
+                    <p>Moda, Beleza & Estilo</p>
+                </a>
+            </div>
+            
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Buscar produtos, marcas ou categorias...">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+                <div class="search-suggestions" id="searchSuggestions"></div>
+            </div>
+            
+            <div class="user-actions">
+                <div id="userMenu" class="user-menu" style="display: none;">
+                    <div class="user-avatar" id="userAvatar">
+                        <img src="https://ui-avatars.com/api/?name=Usuario&background=ff6b6b&color=fff" alt="Usuário">
+                    </div>
+                    <div class="dropdown-menu">
+                        <div class="user-info">
+                            <h4 id="userDisplayName">Usuário</h4>
+                            <p id="userEmail">usuário@email.com</p>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <a href="profile.php" class="dropdown-item"><i class="fas fa-user"></i> Meu Perfil</a>
+                        <a href="orders.php" class="dropdown-item"><i class="fas fa-shopping-bag"></i> Meus Pedidos</a>
+                        <a href="wishlist.php" class="dropdown-item"><i class="fas fa-heart"></i> Favoritos</a>
+                        <a href="settings.php" class="dropdown-item"><i class="fas fa-cog"></i> Configurações</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" id="logoutBtn" class="dropdown-item"><i class="fas fa-sign-out-alt"></i> Sair</a>
+                    </div>
+                </div>
+                
+                <a href="#" id="loginBtn" class="btn-outline">Entrar</a>
+                <a href="#" id="registerBtn" class="btn-primary">Cadastrar</a>
+                
+                <div class="action-icons">
+                    <a href="wishlist.php" class="icon-link" title="Favoritos">
+                        <i class="fas fa-heart"></i>
+                        <span class="icon-badge" id="wishlistCount">0</span>
+                    </a>
+                    
+                    <a href="cart.php" class="icon-link" title="Carrinho">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="icon-badge" id="cartCount">0</span>
+                    </a>
+                    
+                    <a href="#" id="liveBtn" class="icon-link" title="Lives">
+                        <i class="fas fa-video"></i>
+                        <span class="live-dot"></span>
+                    </a>
+                    
+                    <a href="notifications.php" class="icon-link" title="Notificações">
+                        <i class="fas fa-bell"></i>
+                        <span class="icon-badge" id="notificationCount">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="main-nav">
+            <div class="container">
+                <ul class="nav-links">
+                    <li><a href="index.html"><i class="fas fa-home"></i> Início</a></li>
+                    <li class="dropdown">
+                        <a href="products.php?category=clothing"><i class="fas fa-tshirt"></i> Roupas <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="products.php?category=clothing&subcategory=masculino">Masculino</a>
+                            <a href="products.php?category=clothing&subcategory=feminino">Feminino</a>
+                            <a href="products.php?category=clothing&subcategory=infantil">Infantil</a>
+                            <a href="products.php?category=clothing&subcategory=esportiva">Esportiva</a>
+                        </div>
+                    </li>
+                    <li><a href="products.php?category=shoes"><i class="fas fa-shoe-prints"></i> Calçados</a></li>
+                    <li><a href="products.php?category=cosmetics"><i class="fas fa-palette"></i> Cosméticos</a></li>
+                    <li><a href="products.php?category=accessories"><i class="fas fa-gem"></i> Acessórios</a></li>
+                    <li><a href="stores.php"><i class="fas fa-store"></i> Lojas</a></li>
+                    <li><a href="deals.php"><i class="fas fa-fire"></i> Ofertas</a></li>
+                    <li><a href="#" id="startSellingBtn"><i class="fas fa-user-tie"></i> Seja Vendedor</a></li>
+                </ul>
+                
+                <div class="nav-extras">
+                    <a href="track-order.php" class="nav-extra-link">
+                        <i class="fas fa-truck"></i> Rastrear Pedido
+                    </a>
+                    <a href="help.php" class="nav-extra-link">
+                        <i class="fas fa-question-circle"></i> Ajuda
+                    </a>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Mobile Navigation -->
+        <div class="mobile-nav" id="mobileNav">
+            <div class="mobile-nav-header">
+                <h3>Menu</h3>
+                <button class="close-mobile-nav" id="closeMobileNav">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="mobile-nav-content">
+                <!-- Conteúdo será carregado dinamicamente -->
+            </div>
+        </div>
+    </header>
+
+    <!-- Modal de Login/Registro -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-tabs">
+                <button class="tab-btn active" data-tab="login">Login</button>
+                <button class="tab-btn" data-tab="register">Registrar</button>
+                <button class="tab-btn" data-tab="seller">Vendedor</button>
+            </div>
+            
+            <div id="loginTab" class="tab-content active">
+                <h3>Entrar na sua conta</h3>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <input type="email" id="loginEmail" placeholder="Email" required>
+                        <div class="error-message" id="loginEmailError"></div>
+                    </div>
+                    <div class="form-group">
+                        <div class="password-input">
+                            <input type="password" id="loginPassword" placeholder="Senha" required>
+                            <button type="button" class="toggle-password" data-target="loginPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="error-message" id="loginPasswordError"></div>
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox">
+                            <input type="checkbox" id="rememberMe">
+                            <span>Lembrar-me</span>
+                        </label>
+                        <a href="#" id="forgotPasswordLink">Esqueceu a senha?</a>
+                    </div>
+                    <button type="submit" class="btn-primary btn-block" id="loginSubmitBtn">
+                        <span class="btn-text">Entrar</span>
+                        <span class="btn-loader">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </span>
+                    </button>
+                    <div class="divider">
+                        <span>ou entre com</span>
+                    </div>
+                    <div class="social-login">
+                        <button type="button" class="social-btn google">
+                            <i class="fab fa-google"></i> Google
+                        </button>
+                        <button type="button" class="social-btn facebook">
+                            <i class="fab fa-facebook"></i> Facebook
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <div id="registerTab" class="tab-content">
+                <h3>Criar conta de cliente</h3>
+                <form id="registerForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" id="regFirstName" placeholder="Primeiro nome" required>
+                            <div class="error-message" id="regFirstNameError"></div>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="regLastName" placeholder="Sobrenome" required>
+                            <div class="error-message" id="regLastNameError"></div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="regEmail" placeholder="Email" required>
+                        <div class="error-message" id="regEmailError"></div>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="regPhone" placeholder="Telefone (ex: +244 912 345 678)" required>
+                        <div class="error-message" id="regPhoneError"></div>
+                    </div>
+                    <div class="form-group">
+                        <div class="password-input">
+                            <input type="password" id="regPassword" placeholder="Senha" required>
+                            <button type="button" class="toggle-password" data-target="regPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="error-message" id="regPasswordError"></div>
+                        <div class="password-strength">
+                            <div class="strength-bar"></div>
+                            <span class="strength-text">Força da senha</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="password-input">
+                            <input type="password" id="regConfirmPassword" placeholder="Confirmar senha" required>
+                            <button type="button" class="toggle-password" data-target="regConfirmPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="error-message" id="regConfirmPasswordError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox">
+                            <input type="checkbox" id="acceptTerms" required>
+                            <span>Eu concordo com os <a href="terms.html" target="_blank">Termos de Uso</a> e <a href="privacy.html" target="_blank">Política de Privacidade</a></span>
+                        </label>
+                        <div class="error-message" id="termsError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox">
+                            <input type="checkbox" id="marketingOptIn">
+                            <span>Desejo receber ofertas e novidades por email</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn-primary btn-block" id="registerSubmitBtn">
+                        <span class="btn-text">Criar Conta</span>
+                        <span class="btn-loader">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </span>
+                    </button>
+                </form>
+            </div>
+            
+            <div id="sellerTab" class="tab-content">
+                <h3>Registrar como Vendedor</h3>
+                <form id="sellerForm">
+                    <div class="form-group">
+                        <input type="text" id="sellerStoreName" placeholder="Nome da Loja/Marca" required>
+                        <div class="error-message" id="sellerStoreNameError"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" id="sellerFirstName" placeholder="Seu nome" required>
+                            <div class="error-message" id="sellerFirstNameError"></div>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="sellerLastName" placeholder="Seu sobrenome" required>
+                            <div class="error-message" id="sellerLastNameError"></div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="sellerEmail" placeholder="Email comercial" required>
+                        <div class="error-message" id="sellerEmailError"></div>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="sellerPhone" placeholder="Telefone comercial" required>
+                        <div class="error-message" id="sellerPhoneError"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <select id="sellerCountry" required>
+                                <option value="">País</option>
+                                <option value="AO" selected>Angola</option>
+                                <option value="MZ">Moçambique</option>
+                                <option value="PT">Portugal</option>
+                            </select>
+                            <div class="error-message" id="sellerCountryError"></div>
+                        </div>
+                        <div class="form-group">
+                            <select id="sellerCategory" required>
+                                <option value="">Categoria</option>
+                                <option value="clothing">Roupas</option>
+                                <option value="shoes">Calçados</option>
+                                <option value="cosmetics">Cosméticos</option>
+                                <option value="accessories">Acessórios</option>
+                            </select>
+                            <div class="error-message" id="sellerCategoryError"></div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="sellerTaxId" placeholder="NIF/BI" required>
+                        <div class="error-message" id="sellerTaxIdError"></div>
+                    </div>
+                    <div class="form-group">
+                        <div class="password-input">
+                            <input type="password" id="sellerPassword" placeholder="Senha" required>
+                            <button type="button" class="toggle-password" data-target="sellerPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="error-message" id="sellerPasswordError"></div>
+                    </div>
+                    <div class="form-group">
+                        <div class="password-input">
+                            <input type="password" id="sellerConfirmPassword" placeholder="Confirmar senha" required>
+                            <button type="button" class="toggle-password" data-target="sellerConfirmPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="error-message" id="sellerConfirmPasswordError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox">
+                            <input type="checkbox" id="sellerAcceptTerms" required>
+                            <span>Eu li e concordo com o <a href="vendor-terms.html" target="_blank">Contrato do Vendedor</a></span>
+                        </label>
+                        <div class="error-message" id="sellerTermsError"></div>
+                    </div>
+                    <button type="submit" class="btn-primary btn-block" id="sellerSubmitBtn">
+                        <span class="btn-text">Registrar Loja</span>
+                        <span class="btn-loader">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Recuperação de Senha -->
+    <div id="forgotPasswordModal" class="modal">
+        <div class="modal-content small">
+            <span class="close-modal">&times;</span>
+            <h3>Recuperar Senha</h3>
+            <form id="forgotPasswordForm">
+                <div class="form-group">
+                    <p>Digite seu email para receber um link de recuperação</p>
+                    <input type="email" id="forgotEmail" placeholder="Seu email" required>
+                    <div class="error-message" id="forgotEmailError"></div>
+                </div>
+                <button type="submit" class="btn-primary btn-block" id="forgotSubmitBtn">
+                    <span class="btn-text">Enviar Link</span>
+                    <span class="btn-loader">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </span>
+                </button>
+                <p class="text-center">
+                    <a href="#" id="backToLogin">Voltar para o login</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Quick Cart Modal -->
+    <div id="quickCartModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Meu Carrinho</h3>
+            <div class="cart-items-container" id="quickCartItems">
+                <!-- Itens do carrinho serão carregados aqui -->
+            </div>
+            <div class="cart-summary">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="quickCartTotal">0,00 Kz</span>
+                </div>
+                <div class="cart-actions">
+                    <a href="cart.php" class="btn-outline">Ver Carrinho</a>
+                    <a href="checkout.php" class="btn-primary">Finalizar Compra</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications Modal -->
+    <div id="notificationsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="notifications-header">
+                <h3>Notificações</h3>
+                <button class="btn-small mark-all-read" id="markAllReadBtn">Marcar todas como lidas</button>
+            </div>
+            <div class="notifications-list" id="notificationsList">
+                <!-- Notificações serão carregadas aqui -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Banner with Swiper -->
+    <section class="hero-banner">
+        <div class="swiper hero-swiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide hero-slide" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="container">
+                        <div class="hero-content">
+                            <h1>Coleção Verão 2024</h1>
+                            <p>Até 50% de desconto em moda casual</p>
+                            <a href="products.php?category=clothing&tag=summer" class="btn-primary">Comprar Agora</a>
+                        </div>
+                        <div class="hero-image">
+                            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Coleção Verão">
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide hero-slide" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <div class="container">
+                        <div class="hero-content">
+                            <h1>Cosméticos Premium</h1>
+                            <p>Produtos de beleza com até 40% off</p>
+                            <a href="products.php?category=cosmetics" class="btn-primary">Descobrir</a>
+                        </div>
+                        <div class="hero-image">
+                            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cosméticos">
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide hero-slide" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <div class="container">
+                        <div class="hero-content">
+                            <h1>Calçados Esportivos</h1>
+                            <p>Novos modelos com tecnologia de ponta</p>
+                            <a href="products.php?category=shoes&subcategory=esportivo" class="btn-primary">Ver Coleção</a>
+                        </div>
+                        <div class="hero-image">
+                            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Calçados">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>Entrega Rápida</h3>
+                    <p>Entrega em 24-48h nas principais cidades</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Compra Segura</h3>
+                    <p>Pagamento 100% seguro com criptografia</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-undo"></i>
+                    </div>
+                    <h3>Devolução Grátis</h3>
+                    <p>30 dias para devolução sem complicações</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Suporte 24/7</h3>
+                    <p>Atendimento via chat, email e telefone</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Streams Section -->
+    <section class="live-streams">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-video"></i> Lives em Destaque</h2>
+                <a href="live-streams.php" class="see-all">Ver todas <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="streams-grid" id="streamsContainer">
+                <!-- Streams serão carregados via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Flash Sale Section -->
+    <section class="flash-sale">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-bolt"></i> Oferta Relâmpago</h2>
+                <div class="countdown" id="flashSaleCountdown">
+                    <span class="countdown-item">
+                        <span class="countdown-value" id="countdownHours">12</span>
+                        <span class="countdown-label">Horas</span>
+                    </span>
+                    <span class="countdown-item">
+                        <span class="countdown-value" id="countdownMinutes">45</span>
+                        <span class="countdown-label">Minutos</span>
+                    </span>
+                    <span class="countdown-item">
+                        <span class="countdown-value" id="countdownSeconds">30</span>
+                        <span class="countdown-label">Segundos</span>
+                    </span>
+                </div>
+            </div>
+            <div class="products-grid" id="flashSaleProducts">
+                <!-- Produtos em oferta serão carregados via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <h2>Categorias Populares</h2>
+            <div class="categories-grid">
+                <div class="category-card" onclick="window.location.href='products.php?category=clothing&subcategory=masculino'">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1520975867596-8ce9c0b05f14?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Moda Masculina">
+                    </div>
+                    <div class="category-content">
+                        <h3>Moda Masculina</h3>
+                        <p>Camisas, calças, ternos e mais</p>
+                    </div>
+                </div>
+                <div class="category-card" onclick="window.location.href='products.php?category=clothing&subcategory=feminino'">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Moda Feminina">
+                    </div>
+                    <div class="category-content">
+                        <h3>Moda Feminina</h3>
+                        <p>Vestidos, blusas, saias e mais</p>
+                    </div>
+                </div>
+                <div class="category-card" onclick="window.location.href='products.php?category=cosmetics'">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Cosméticos">
+                    </div>
+                    <div class="category-content">
+                        <h3>Cosméticos</h3>
+                        <p>Maquiagem, perfumes e cuidados</p>
+                    </div>
+                </div>
+                <div class="category-card" onclick="window.location.href='products.php?category=accessories'">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1492707892479-7bc8d5a4ee93?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Acessórios">
+                    </div>
+                    <div class="category-content">
+                        <h3>Acessórios</h3>
+                        <p>Bolsas, joias, relógios e óculos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Products -->
+    <section class="trending-products">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-chart-line"></i> Produtos em Alta</h2>
+                <div class="trending-tabs">
+                    <button class="trending-tab active" data-category="all">Todos</button>
+                    <button class="trending-tab" data-category="clothing">Roupas</button>
+                    <button class="trending-tab" data-category="shoes">Calçados</button>
+                    <button class="trending-tab" data-category="cosmetics">Cosméticos</button>
+                </div>
+            </div>
+            <div class="products-grid" id="trendingProducts">
+                <!-- Produtos em alta serão carregados via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Sellers Section -->
+    <section class="top-sellers">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-crown"></i> Lojas em Destaque</h2>
+                <a href="stores.php" class="see-all">Ver todas as lojas <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="sellers-grid" id="topSellersContainer">
+                <!-- Lojas em destaque serão carregadas via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Receba Ofertas Exclusivas</h2>
+                <p>Inscreva-se na nossa newsletter e receba 10% de desconto na primeira compra</p>
+                <form id="newsletterForm">
+                    <div class="newsletter-input">
+                        <input type="email" placeholder="Seu melhor email" required>
+                        <button type="submit" class="btn-primary">Inscrever-se</button>
+                    </div>
+                    <label class="checkbox">
+                        <input type="checkbox" required>
+                        <span>Concordo em receber comunicações de marketing</span>
+                    </label>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Stream Player -->
+    <div id="livePlayer" class="live-player">
+        <div class="player-header">
+            <div class="stream-info">
+                <img id="streamerAvatar" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Streamer">
+                <div>
+                    <h4 id="streamerName">João Silva</h4>
+                    <p id="streamerViewers">128 espectadores</p>
+                </div>
+                <span class="live-badge">LIVE</span>
+            </div>
+            <div class="player-actions">
+                <button id="followBtn" class="btn-small">Seguir</button>
+                <button id="shareStreamBtn" class="btn-small btn-outline">
+                    <i class="fas fa-share-alt"></i>
+                </button>
+                <button id="closePlayer" class="btn-small btn-outline">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        <div class="player-content">
+            <div class="video-container">
+                <div class="video-placeholder">
+                    <i class="fas fa-video"></i>
+                    <p>Live Streaming</p>
+                </div>
+                <div class="video-controls">
+                    <button class="control-btn"><i class="fas fa-volume-up"></i></button>
+                    <button class="control-btn"><i class="fas fa-expand"></i></button>
+                </div>
+            </div>
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h4>Chat ao Vivo</h4>
+                    <span class="online-count">128 online</span>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Mensagens do chat -->
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="chatInput" placeholder="Digite sua mensagem...">
+                    <button id="sendMessageBtn"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="player-products">
+            <h4>Produtos da Live</h4>
+            <div class="products-carousel" id="liveProductsCarousel">
+                <!-- Produtos da live serão carregados aqui -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div id="quickViewModal" class="modal">
+        <div class="modal-content quick-view">
+            <span class="close-modal">&times;</span>
+            <div class="quick-view-content" id="quickViewContent">
+                <!-- Conteúdo será carregado dinamicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <h3><i class="fas fa-crown"></i> FashionHub</h3>
+                        <p>Sua plataforma completa de moda e estilo</p>
+                    </div>
+                    <div class="app-download">
+                        <p>Baixe nosso app</p>
+                        <div class="app-buttons">
+                            <a href="#" class="app-btn">
+                                <i class="fab fa-google-play"></i>
+                                <div>
+                                    <span>Disponível no</span>
+                                    <strong>Google Play</strong>
+                                </div>
+                            </a>
+                            <a href="#" class="app-btn">
+                                <i class="fab fa-apple"></i>
+                                <div>
+                                    <span>Baixar na</span>
+                                    <strong>App Store</strong>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Para Clientes</h4>
+                    <ul>
+                        <li><a href="profile.php">Minha Conta</a></li>
+                        <li><a href="orders.php">Meus Pedidos</a></li>
+                        <li><a href="wishlist.php">Lista de Desejos</a></li>
+                        <li><a href="track-order.php">Rastrear Pedido</a></li>
+                        <li><a href="returns.php">Trocas e Devoluções</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Para Vendedores</h4>
+                    <ul>
+                        <li><a href="vendor/register.php">Cadastrar Loja</a></li>
+                        <li><a href="vendor/dashboard.php">Área do Vendedor</a></li>
+                        <li><a href="vendor/faq.php">FAQ para Vendedores</a></li>
+                        <li><a href="vendor/commission.php">Comissões e Taxas</a></li>
+                        <li><a href="vendor/support.php">Suporte ao Vendedor</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Ajuda e Suporte</h4>
+                    <ul>
+                        <li><a href="help.php">Central de Ajuda</a></li>
+                        <li><a href="contact.php">Fale Conosco</a></li>
+                        <li><a href="faq.php">Perguntas Frequentes</a></li>
+                        <li><a href="shipping.php">Política de Envio</a></li>
+                        <li><a href="returns.php">Política de Devolução</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Pagamentos Aceitos</h4>
+                    <div class="payment-methods">
+                        <div class="payment-icon" title="M-Pesa">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span>M-Pesa</span>
+                        </div>
+                        <div class="payment-icon" title="e-Mola">
+                            <i class="fas fa-wallet"></i>
+                            <span>e-Mola</span>
+                        </div>
+                        <div class="payment-icon" title="Visa">
+                            <i class="fab fa-cc-visa"></i>
+                            <span>Visa</span>
+                        </div>
+                        <div class="payment-icon" title="Mastercard">
+                            <i class="fab fa-cc-mastercard"></i>
+                            <span>Mastercard</span>
+                        </div>
+                    </div>
+                    
+                    <h4 class="contact-title">Contato</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-envelope"></i> suporte@fashionhub.com</p>
+                        <p><i class="fas fa-phone"></i> +244 923 456 789</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Luanda, Angola</p>
+                    </div>
+                    
+                    <div class="social-links">
+                        <h4>Siga-nos</h4>
+                        <div class="social-icons">
+                            <a href="#"><i class="fab fa-facebook"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                            <a href="#"><i class="fab fa-tiktok"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-links">
+                    <a href="terms.html">Termos de Uso</a>
+                    <a href="privacy.html">Política de Privacidade</a>
+                    <a href="cookies.html">Política de Cookies</a>
+                    <a href="sitemap.html">Mapa do Site</a>
+                </div>
+                <p class="copyright">&copy; 2024 FashionHub. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/app.js"></script>
+    <script src="scripts/live.js"></script>
+    <script src="scripts/cart.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Inicializar componentes
+            initSwiper();
+            initCountdown();
+            initBackToTop();
+            initQuickView();
+            
+            // Carregar dados
+            loadTrendingProducts();
+            loadFlashSaleProducts();
+            loadLiveStreams();
+            loadTopSellers();
+            
+            // Verificar autenticação
+            checkAuthStatus();
+            
+            // Atualizar contadores
+            updateCartCount();
+            updateWishlistCount();
+            updateNotificationCount();
+        });
+    </script>
+</body>
+</html>

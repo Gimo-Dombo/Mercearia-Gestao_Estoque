@@ -1,0 +1,1986 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Pedidos - Xhalunga Inc.</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/currency.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .orders-page {
+            padding: 40px 0;
+            background: var(--bg-light);
+            min-height: 80vh;
+        }
+        
+        .orders-header {
+            margin-bottom: 30px;
+        }
+        
+        .orders-header h1 {
+            margin-bottom: 10px;
+        }
+        
+        .orders-stats {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-card {
+            flex: 1;
+            min-width: 200px;
+            background: white;
+            padding: 20px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .stat-card h3 {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 5px;
+        }
+        
+        .stat-change {
+            font-size: 14px;
+            color: #4CAF50;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .stat-change.negative {
+            color: #f44336;
+        }
+        
+        .orders-filters {
+            background: white;
+            padding: 20px;
+            border-radius: var(--radius-lg);
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .filter-row {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .filter-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        
+        .filter-group select,
+        .filter-group input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 14px;
+        }
+        
+        .orders-list {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .order-item {
+            padding: 25px;
+            border-bottom: 1px solid var(--border-light);
+            transition: var(--transition-normal);
+        }
+        
+        .order-item:hover {
+            background: var(--bg-lighter);
+        }
+        
+        .order-item:last-child {
+            border-bottom: none;
+        }
+        
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .order-info h3 {
+            margin: 0 0 5px;
+            font-size: 18px;
+        }
+        
+        .order-meta {
+            display: flex;
+            gap: 15px;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+        
+        .order-status {
+            padding: 6px 12px;
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .status-pending { background: #FFF3E0; color: #EF6C00; }
+        .status-processing { background: #E3F2FD; color: #1565C0; }
+        .status-shipped { background: #E8F5E9; color: #2E7D32; }
+        .status-delivered { background: #E8F5E9; color: #1B5E20; }
+        .status-cancelled { background: #FFEBEE; color: #C62828; }
+        .status-refunded { background: #F3E5F5; color: #7B1FA2; }
+        
+        .order-details {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .order-details {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .order-products {
+            grid-column: 1 / -1;
+        }
+        
+        .product-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .product-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px;
+            background: var(--bg-lighter);
+            border-radius: var(--radius-md);
+        }
+        
+        .product-image {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            flex: 1;
+        }
+        
+        .product-name {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .product-price {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .order-summary {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .summary-label {
+            color: var(--text-light);
+        }
+        
+        .summary-value {
+            font-weight: 600;
+        }
+        
+        .summary-total {
+            font-size: 18px;
+            color: var(--primary-color);
+            border-top: 2px solid var(--border-color);
+            padding-top: 10px;
+            margin-top: 10px;
+        }
+        
+        .order-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .empty-orders {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .empty-icon {
+            font-size: 64px;
+            color: var(--text-lighter);
+            margin-bottom: 20px;
+        }
+        
+        .empty-orders h3 {
+            margin-bottom: 10px;
+        }
+        
+        .empty-orders p {
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+        
+        .orders-tabs {
+            display: flex;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 30px;
+            overflow-x: auto;
+        }
+        
+        .orders-tab {
+            padding: 15px 25px;
+            background: none;
+            border: none;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-light);
+            cursor: pointer;
+            white-space: nowrap;
+            position: relative;
+        }
+        
+        .orders-tab.active {
+            color: var(--primary-color);
+        }
+        
+        .orders-tab.active:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--primary-color);
+        }
+        
+        .orders-tab .count {
+            background: var(--bg-light);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-left: 8px;
+        }
+        
+        .orders-tab.active .count {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .tracking-timeline {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 30px 0;
+            padding: 20px 0;
+        }
+        
+        .tracking-timeline:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--border-color);
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+        
+        .tracking-step {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            min-width: 100px;
+        }
+        
+        .step-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 18px;
+            color: var(--text-lighter);
+        }
+        
+        .tracking-step.active .step-icon {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+        }
+        
+        .tracking-step.completed .step-icon {
+            background: #4CAF50;
+            border-color: #4CAF50;
+            color: white;
+        }
+        
+        .step-label {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        
+        .tracking-step.active .step-label {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .order-download {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: var(--bg-light);
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            color: var(--text-color);
+            transition: var(--transition-normal);
+        }
+        
+        .order-download:hover {
+            background: var(--border-color);
+        }
+        
+        .review-prompt {
+            background: var(--bg-light);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .review-prompt h4 {
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+        
+        .review-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .order-expand {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .order-expand {
+                display: block;
+            }
+            
+            .order-details {
+                display: none;
+            }
+            
+            .order-details.expanded {
+                display: grid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header será carregado via JavaScript -->
+    <div id="header"></div>
+
+    <main class="orders-page">
+        <div class="container">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb">
+                <ul class="breadcrumb-list">
+                    <li class="breadcrumb-item">
+                        <a href="index.html" class="breadcrumb-link">
+                            <i class="fas fa-home"></i>
+                            Início
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item">
+                        <a href="dashboard.html" class="breadcrumb-link">Dashboard</a>
+                    </li>
+                    <li class="breadcrumb-item">
+                        <span class="breadcrumb-link active">Meus Pedidos</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="orders-header">
+                <h1>Meus Pedidos</h1>
+                <p>Acompanhe e gerencie todos os seus pedidos</p>
+            </div>
+
+            <!-- Stats -->
+            <div class="orders-stats">
+                <div class="stat-card">
+                    <h3>Total de Pedidos</h3>
+                    <div class="stat-value" id="totalOrders">0</div>
+                    <div class="stat-change" id="ordersChange">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>0% este mês</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h3>Valor Total</h3>
+                    <div class="stat-value" id="totalValue">MT 0,00</div>
+                    <div class="stat-change" id="valueChange">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>0% este mês</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h3>Pedidos Pendentes</h3>
+                    <div class="stat-value" id="pendingOrders">0</div>
+                    <div class="stat-change">
+                        <span>Em processamento</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h3>Avaliações Pendentes</h3>
+                    <div class="stat-value" id="pendingReviews">0</div>
+                    <div class="stat-change">
+                        <span>Aguardando sua avaliação</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="orders-tabs">
+                <button class="orders-tab active" data-status="all">
+                    Todos os Pedidos
+                    <span class="count" id="countAll">0</span>
+                </button>
+                <button class="orders-tab" data-status="pending">
+                    Pendentes
+                    <span class="count" id="countPending">0</span>
+                </button>
+                <button class="orders-tab" data-status="processing">
+                    Processando
+                    <span class="count" id="countProcessing">0</span>
+                </button>
+                <button class="orders-tab" data-status="shipped">
+                    Enviados
+                    <span class="count" id="countShipped">0</span>
+                </button>
+                <button class="orders-tab" data-status="delivered">
+                    Entregues
+                    <span class="count" id="countDelivered">0</span>
+                </button>
+                <button class="orders-tab" data-status="cancelled">
+                    Cancelados
+                    <span class="count" id="countCancelled">0</span>
+                </button>
+            </div>
+
+            <!-- Filters -->
+            <div class="orders-filters">
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label for="dateFilter">Período</label>
+                        <select id="dateFilter">
+                            <option value="all">Todo o período</option>
+                            <option value="today">Hoje</option>
+                            <option value="week">Esta semana</option>
+                            <option value="month">Este mês</option>
+                            <option value="quarter">Este trimestre</option>
+                            <option value="year">Este ano</option>
+                            <option value="custom">Personalizado</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="searchOrders">Buscar Pedido</label>
+                        <input type="text" id="searchOrders" placeholder="Número do pedido, produto...">
+                    </div>
+                    <div class="filter-group">
+                        <label for="sortOrders">Ordenar por</label>
+                        <select id="sortOrders">
+                            <option value="newest">Mais recente</option>
+                            <option value="oldest">Mais antigo</option>
+                            <option value="price-high">Maior valor</option>
+                            <option value="price-low">Menor valor</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="customDateRange" style="display: none; margin-top: 15px;">
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <label for="startDate">Data inicial</label>
+                            <input type="date" id="startDate">
+                        </div>
+                        <div class="filter-group">
+                            <label for="endDate">Data final</label>
+                            <input type="date" id="endDate">
+                        </div>
+                        <div class="filter-group" style="align-self: flex-end;">
+                            <button class="btn btn-primary" id="applyDateRange">Aplicar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders List -->
+            <div class="orders-list" id="ordersList">
+                <!-- Orders will be loaded here -->
+            </div>
+
+            <!-- Pagination -->
+            <nav class="pagination-container" id="pagination">
+                <!-- Pagination will be loaded here -->
+            </nav>
+
+            <!-- Empty State -->
+            <div class="empty-orders" id="emptyOrders" style="display: none;">
+                <div class="empty-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                </div>
+                <h3>Nenhum pedido encontrado</h3>
+                <p>Você ainda não fez nenhum pedido. Comece a explorar nossos produtos!</p>
+                <div class="empty-actions">
+                    <a href="products.html" class="btn btn-primary">
+                        <i class="fas fa-shopping-cart"></i>
+                        Comprar Agora
+                    </a>
+                    <a href="index.html" class="btn btn-outline">
+                        <i class="fas fa-home"></i>
+                        Voltar à Loja
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer será carregado via JavaScript -->
+    <div id="footer"></div>
+
+    <!-- Order Details Modal -->
+    <div class="modal" id="orderDetailsModal">
+        <div class="modal-content large">
+            <button class="modal-close">&times;</button>
+            <div class="modal-header">
+                <h3>Detalhes do Pedido</h3>
+                <div class="order-header-actions">
+                    <button class="btn btn-text" id="printOrder">
+                        <i class="fas fa-print"></i>
+                        Imprimir
+                    </button>
+                    <a href="#" class="btn btn-text" id="downloadInvoice">
+                        <i class="fas fa-download"></i>
+                        Fatura
+                    </a>
+                </div>
+            </div>
+            <div class="modal-body" id="orderDetailsContent">
+                <!-- Order details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Modal -->
+    <div class="modal" id="reviewModal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="modal-header">
+                <h3>Avaliar Produto</h3>
+            </div>
+            <div class="modal-body">
+                <form id="reviewForm">
+                    <div class="form-group">
+                        <label class="form-label">Avaliação</label>
+                        <div class="rating-input">
+                            <div class="rating-stars editable">
+                                <i class="far fa-star" data-rating="1"></i>
+                                <i class="far fa-star" data-rating="2"></i>
+                                <i class="far fa-star" data-rating="3"></i>
+                                <i class="far fa-star" data-rating="4"></i>
+                                <i class="far fa-star" data-rating="5"></i>
+                            </div>
+                            <input type="hidden" id="reviewRating" value="5">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reviewTitle" class="form-label">Título da avaliação</label>
+                        <input type="text" id="reviewTitle" class="form-control" placeholder="Resuma sua experiência" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reviewText" class="form-label">Comentário</label>
+                        <textarea id="reviewText" class="form-control" rows="4" placeholder="Compartilhe sua experiência com este produto..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Fotos (opcional)</label>
+                        <div class="file-upload">
+                            <input type="file" id="reviewPhotos" accept="image/*" multiple>
+                            <label for="reviewPhotos" class="file-upload-label">
+                                <div class="file-upload-icon">
+                                    <i class="fas fa-camera"></i>
+                                </div>
+                                <div class="file-upload-text">
+                                    <h4>Adicionar fotos</h4>
+                                    <p>Arraste ou clique para selecionar</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox">
+                            <input type="checkbox" id="reviewAnonymous">
+                            <span>Enviar como avaliação anônima</span>
+                        </label>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                            Enviar Avaliação
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+        class OrdersSystem {
+            constructor() {
+                this.orders = [];
+                this.currentUser = null;
+                this.filters = {
+                    status: 'all',
+                    dateRange: 'all',
+                    search: '',
+                    sortBy: 'newest',
+                    startDate: null,
+                    endDate: null
+                };
+                this.currentPage = 1;
+                this.ordersPerPage = 10;
+                this.init();
+            }
+
+            async init() {
+                await this.loadUser();
+                await this.loadOrders();
+                this.renderOrders();
+                this.setupEventListeners();
+                this.updateStats();
+            }
+
+            async loadUser() {
+                try {
+                    const userData = localStorage.getItem('xhalunga_user');
+                    if (userData) {
+                        this.currentUser = JSON.parse(userData);
+                    } else {
+                        window.location.href = 'login.html?redirect=orders.html';
+                        return;
+                    }
+                } catch (error) {
+                    console.error('Error loading user:', error);
+                }
+            }
+
+            async loadOrders() {
+                try {
+                    // Carregar pedidos do localStorage (em produção, seria API)
+                    const ordersData = localStorage.getItem(`orders_${this.currentUser.id}`);
+                    if (ordersData) {
+                        this.orders = JSON.parse(ordersData);
+                    } else {
+                        // Carregar dados de exemplo
+                        await this.loadSampleOrders();
+                    }
+
+                    // Ordenar por data mais recente
+                    this.orders.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+                } catch (error) {
+                    console.error('Error loading orders:', error);
+                }
+            }
+
+            async loadSampleOrders() {
+                // Dados de exemplo para demonstração
+                this.orders = [
+                    {
+                        id: 'XH202400001',
+                        userId: this.currentUser?.id || 1,
+                        createdAt: '2024-01-15T10:30:00',
+                        updatedAt: '2024-01-20T14:15:00',
+                        status: 'delivered',
+                        statusHistory: [
+                            { status: 'pending', date: '2024-01-15T10:30:00', note: 'Pedido recebido' },
+                            { status: 'processing', date: '2024-01-16T09:15:00', note: 'Pagamento confirmado' },
+                            { status: 'shipped', date: '2024-01-18T11:20:00', note: 'Enviado para entrega' },
+                            { status: 'delivered', date: '2024-01-20T14:15:00', note: 'Entregue com sucesso' }
+                        ],
+                        items: [
+                            {
+                                productId: 1,
+                                name: 'Smartphone Android 128GB',
+                                price: 12500,
+                                quantity: 1,
+                                image: 'https://images.unsplash.com/photo-1598327105666-5b89351aff97',
+                                sellerId: 1,
+                                sellerName: 'Tech Store',
+                                reviewed: true
+                            },
+                            {
+                                productId: 2,
+                                name: 'Capa para Smartphone',
+                                price: 500,
+                                quantity: 2,
+                                image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9',
+                                sellerId: 1,
+                                sellerName: 'Tech Store',
+                                reviewed: false
+                            }
+                        ],
+                        shipping: {
+                            method: 'standard',
+                            cost: 250,
+                            address: {
+                                name: 'João Silva',
+                                street: 'Avenida 25 de Setembro',
+                                number: '1234',
+                                complement: 'Apartamento 56',
+                                district: 'Central',
+                                city: 'Maputo',
+                                province: 'Maputo',
+                                postalCode: '1100',
+                                phone: '+258 84 123 4567'
+                            },
+                            trackingNumber: 'MOZ123456789',
+                            carrier: 'DHL Moçambique'
+                        },
+                        payment: {
+                            method: 'mpesa',
+                            status: 'paid',
+                            transactionId: 'MP202400001',
+                            amount: 13250,
+                            paidAt: '2024-01-15T10:35:00'
+                        },
+                        summary: {
+                            subtotal: 13500,
+                            shipping: 250,
+                            tax: 2295,
+                            discount: 0,
+                            total: 13250
+                        },
+                        notes: 'Entregar após as 18h'
+                    },
+                    // Adicionar mais pedidos de exemplo...
+                ];
+
+                // Salvar no localStorage
+                if (this.currentUser) {
+                    localStorage.setItem(`orders_${this.currentUser.id}`, JSON.stringify(this.orders));
+                }
+            }
+
+            setupEventListeners() {
+                // Tabs
+                document.querySelectorAll('.orders-tab').forEach(tab => {
+                    tab.addEventListener('click', (e) => {
+                        const status = e.currentTarget.dataset.status;
+                        this.filters.status = status;
+                        this.currentPage = 1;
+                        this.renderOrders();
+                        
+                        // Atualizar tabs ativas
+                        document.querySelectorAll('.orders-tab').forEach(t => {
+                            t.classList.toggle('active', t === e.currentTarget);
+                        });
+                    });
+                });
+
+                // Filtros
+                document.getElementById('dateFilter').addEventListener('change', (e) => {
+                    const value = e.target.value;
+                    this.filters.dateRange = value;
+                    
+                    if (value === 'custom') {
+                        document.getElementById('customDateRange').style.display = 'block';
+                    } else {
+                        document.getElementById('customDateRange').style.display = 'none';
+                        this.filters.startDate = null;
+                        this.filters.endDate = null;
+                        this.currentPage = 1;
+                        this.renderOrders();
+                    }
+                });
+
+                document.getElementById('applyDateRange').addEventListener('click', () => {
+                    const startDate = document.getElementById('startDate').value;
+                    const endDate = document.getElementById('endDate').value;
+                    
+                    if (startDate && endDate) {
+                        this.filters.startDate = startDate;
+                        this.filters.endDate = endDate;
+                        this.currentPage = 1;
+                        this.renderOrders();
+                    }
+                });
+
+                document.getElementById('searchOrders').addEventListener('input', (e) => {
+                    this.filters.search = e.target.value.toLowerCase();
+                    this.currentPage = 1;
+                    this.renderOrders();
+                });
+
+                document.getElementById('sortOrders').addEventListener('change', (e) => {
+                    this.filters.sortBy = e.target.value;
+                    this.currentPage = 1;
+                    this.renderOrders();
+                });
+
+                // Expandir/colapsar detalhes no mobile
+                document.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('order-expand')) {
+                        const orderId = e.target.dataset.order;
+                        const details = document.querySelector(`[data-order-details="${orderId}"]`);
+                        if (details) {
+                            details.classList.toggle('expanded');
+                            e.target.querySelector('i').classList.toggle('fa-chevron-down');
+                            e.target.querySelector('i').classList.toggle('fa-chevron-up');
+                        }
+                    }
+                });
+
+                // Ver detalhes do pedido
+                document.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('view-details')) {
+                        const orderId = e.target.dataset.order;
+                        this.showOrderDetails(orderId);
+                    }
+                });
+
+                // Rastrear pedido
+                document.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('track-order')) {
+                        const orderId = e.target.dataset.order;
+                        this.showTracking(orderId);
+                    }
+                });
+
+                // Comprar novamente
+                document.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('buy-again')) {
+                        const orderId = e.target.dataset.order;
+                        this.buyAgain(orderId);
+                    }
+                });
+
+                // Cancelar pedido
+                document.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('cancel-order')) {
+                        const orderId = e.target.dataset.order;
+                        this.cancelOrder(orderId);
+                    }
+                });
+
+                // Avaliar produto
+                document.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('review-product')) {
+                        const orderId = e.target.dataset.order;
+                        const productId = e.target.dataset.product;
+                        this.showReviewModal(orderId, productId);
+                    }
+                });
+
+                // Fechar modais
+                document.querySelectorAll('.modal-close').forEach(closeBtn => {
+                    closeBtn.addEventListener('click', () => {
+                        document.querySelectorAll('.modal').forEach(modal => {
+                            modal.classList.remove('active');
+                        });
+                        document.body.style.overflow = '';
+                    });
+                });
+
+                // Formulário de avaliação
+                const reviewForm = document.getElementById('reviewForm');
+                if (reviewForm) {
+                    reviewForm.addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        this.submitReview();
+                    });
+                }
+
+                // Rating stars
+                document.querySelectorAll('.rating-stars.editable i').forEach(star => {
+                    star.addEventListener('click', (e) => {
+                        const rating = parseInt(e.target.dataset.rating);
+                        this.setRating(rating);
+                    });
+                });
+            }
+
+            renderOrders() {
+                const container = document.getElementById('ordersList');
+                const emptyState = document.getElementById('emptyOrders');
+                
+                if (!container) return;
+
+                const filteredOrders = this.filterOrders();
+                
+                if (filteredOrders.length === 0) {
+                    container.style.display = 'none';
+                    emptyState.style.display = 'block';
+                    document.getElementById('pagination').innerHTML = '';
+                    return;
+                }
+
+                container.style.display = 'block';
+                emptyState.style.display = 'none';
+
+                const paginatedOrders = this.paginateOrders(filteredOrders);
+                container.innerHTML = paginatedOrders.map(order => this.getOrderHTML(order)).join('');
+
+                this.updatePagination(filteredOrders.length);
+                this.updateCounts();
+            }
+
+            filterOrders() {
+                let filtered = this.orders;
+
+                // Filtrar por status
+                if (this.filters.status !== 'all') {
+                    filtered = filtered.filter(order => order.status === this.filters.status);
+                }
+
+                // Filtrar por data
+                if (this.filters.dateRange !== 'all') {
+                    const now = new Date();
+                    let startDate;
+
+                    switch(this.filters.dateRange) {
+                        case 'today':
+                            startDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+                            break;
+                        case 'week':
+                            startDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 7);
+                            break;
+                        case 'month':
+                            startDate = new Date(now.getFullYear(), now.getMonth() - 1, now.getDate());
+                            break;
+                        case 'quarter':
+                            startDate = new Date(now.getFullYear(), now.getMonth() - 3, now.getDate());
+                            break;
+                        case 'year':
+                            startDate = new Date(now.getFullYear() - 1, now.getMonth(), now.getDate());
+                            break;
+                    }
+
+                    if (startDate) {
+                        filtered = filtered.filter(order => new Date(order.createdAt) >= startDate);
+                    }
+                }
+
+                // Filtrar por data personalizada
+                if (this.filters.startDate && this.filters.endDate) {
+                    const start = new Date(this.filters.startDate);
+                    const end = new Date(this.filters.endDate);
+                    end.setHours(23, 59, 59, 999);
+
+                    filtered = filtered.filter(order => {
+                        const orderDate = new Date(order.createdAt);
+                        return orderDate >= start && orderDate <= end;
+                    });
+                }
+
+                // Filtrar por busca
+                if (this.filters.search) {
+                    filtered = filtered.filter(order => 
+                        order.id.toLowerCase().includes(this.filters.search) ||
+                        order.items.some(item => 
+                            item.name.toLowerCase().includes(this.filters.search)
+                        )
+                    );
+                }
+
+                // Ordenar
+                filtered.sort((a, b) => {
+                    switch(this.filters.sortBy) {
+                        case 'oldest':
+                            return new Date(a.createdAt) - new Date(b.createdAt);
+                        case 'price-high':
+                            return b.summary.total - a.summary.total;
+                        case 'price-low':
+                            return a.summary.total - b.summary.total;
+                        case 'newest':
+                        default:
+                            return new Date(b.createdAt) - new Date(a.createdAt);
+                    }
+                });
+
+                return filtered;
+            }
+
+            paginateOrders(orders) {
+                const startIndex = (this.currentPage - 1) * this.ordersPerPage;
+                const endIndex = startIndex + this.ordersPerPage;
+                return orders.slice(startIndex, endIndex);
+            }
+
+            getOrderHTML(order) {
+                const statusClass = `status-${order.status}`;
+                const statusText = this.getStatusText(order.status);
+                const itemCount = order.items.reduce((sum, item) => sum + item.quantity, 0);
+                const hasUnreviewed = order.items.some(item => !item.reviewed);
+                const canCancel = ['pending', 'processing'].includes(order.status);
+
+                return `
+                    <div class="order-item">
+                        <div class="order-header">
+                            <div class="order-info">
+                                <h3>Pedido ${order.id}</h3>
+                                <div class="order-meta">
+                                    <span><i class="far fa-calendar"></i> ${this.formatDate(order.createdAt)}</span>
+                                    <span><i class="fas fa-box"></i> ${itemCount} ite${itemCount !== 1 ? 'ns' : 'm'}</span>
+                                    <span><i class="fas fa-store"></i> ${this.getSellerCount(order.items)} loja${this.getSellerCount(order.items) !== 1 ? 's' : ''}</span>
+                                </div>
+                            </div>
+                            <div class="order-status ${statusClass}">
+                                ${statusText}
+                            </div>
+                            <button class="btn btn-text order-expand" data-order="${order.id}">
+                                <i class="fas fa-chevron-down"></i>
+                                Detalhes
+                            </button>
+                        </div>
+
+                        <div class="order-details" data-order-details="${order.id}">
+                            <div class="order-products">
+                                <h4>Produtos</h4>
+                                <div class="product-list">
+                                    ${order.items.map(item => `
+                                        <div class="product-item">
+                                            <div class="product-image">
+                                                <img src="${item.image}" alt="${item.name}">
+                                            </div>
+                                            <div class="product-info">
+                                                <div class="product-name">${item.name}</div>
+                                                <div class="product-meta">
+                                                    <span class="product-quantity">Quantidade: ${item.quantity}</span>
+                                                    <span class="product-price">MT ${this.formatPrice(item.price * item.quantity)}</span>
+                                                </div>
+                                                ${!item.reviewed ? `
+                                                    <button class="btn btn-text review-product" 
+                                                            data-order="${order.id}" 
+                                                            data-product="${item.productId}">
+                                                        <i class="far fa-star"></i>
+                                                        Avaliar produto
+                                                    </button>
+                                                ` : `
+                                                    <span class="reviewed-badge">
+                                                        <i class="fas fa-check"></i>
+                                                        Avaliado
+                                                    </span>
+                                                `}
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <div class="order-summary">
+                                <h4>Resumo</h4>
+                                <div class="summary-row">
+                                    <span class="summary-label">Subtotal:</span>
+                                    <span class="summary-value">MT ${this.formatPrice(order.summary.subtotal)}</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="summary-label">Frete:</span>
+                                    <span class="summary-value">MT ${this.formatPrice(order.summary.shipping)}</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="summary-label">IVA (17%):</span>
+                                    <span class="summary-value">MT ${this.formatPrice(order.summary.tax)}</span>
+                                </div>
+                                ${order.summary.discount > 0 ? `
+                                    <div class="summary-row">
+                                        <span class="summary-label">Desconto:</span>
+                                        <span class="summary-value text-success">-MT ${this.formatPrice(order.summary.discount)}</span>
+                                    </div>
+                                ` : ''}
+                                <div class="summary-row summary-total">
+                                    <span>Total:</span>
+                                    <span>MT ${this.formatPrice(order.summary.total)}</span>
+                                </div>
+                            </div>
+
+                            <div class="order-actions">
+                                <button class="btn btn-primary view-details" data-order="${order.id}">
+                                    <i class="fas fa-eye"></i>
+                                    Ver Detalhes
+                                </button>
+                                ${order.shipping.trackingNumber ? `
+                                    <button class="btn btn-outline track-order" data-order="${order.id}">
+                                        <i class="fas fa-truck"></i>
+                                        Rastrear
+                                    </button>
+                                ` : ''}
+                                ${canCancel ? `
+                                    <button class="btn btn-text cancel-order" data-order="${order.id}">
+                                        <i class="fas fa-times"></i>
+                                        Cancelar
+                                    </button>
+                                ` : ''}
+                                <button class="btn btn-text buy-again" data-order="${order.id}">
+                                    <i class="fas fa-redo"></i>
+                                    Comprar Novamente
+                                </button>
+                            </div>
+
+                            ${hasUnreviewed && order.status === 'delivered' ? `
+                                <div class="review-prompt">
+                                    <h4>📝 Avalie seus produtos</h4>
+                                    <p>Avalie os produtos deste pedido para ajudar outros compradores</p>
+                                    <div class="review-actions">
+                                        <button class="btn btn-primary" onclick="window.OrdersSystem.showReviewModal('${order.id}')">
+                                            <i class="far fa-star"></i>
+                                            Avaliar Produtos
+                                        </button>
+                                    </div>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }
+
+            updatePagination(totalOrders) {
+                const container = document.getElementById('pagination');
+                if (!container) return;
+
+                const totalPages = Math.ceil(totalOrders / this.ordersPerPage);
+                
+                if (totalPages <= 1) {
+                    container.innerHTML = '';
+                    return;
+                }
+
+                let paginationHTML = `
+                    <div class="pagination">
+                        <ul class="pagination-list">
+                            <li class="page-item ${this.currentPage === 1 ? 'disabled' : ''}">
+                                <a class="page-link prev" href="#" data-page="${this.currentPage - 1}">
+                                    <i class="fas fa-chevron-left"></i>
+                                </a>
+                            </li>
+                `;
+
+                for (let i = 1; i <= totalPages; i++) {
+                    if (i === 1 || i === totalPages || (i >= this.currentPage - 2 && i <= this.currentPage + 2)) {
+                        paginationHTML += `
+                            <li class="page-item ${this.currentPage === i ? 'active' : ''}">
+                                <a class="page-link" href="#" data-page="${i}">${i}</a>
+                            </li>
+                        `;
+                    } else if (i === this.currentPage - 3 || i === this.currentPage + 3) {
+                        paginationHTML += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
+                    }
+                }
+
+                paginationHTML += `
+                            <li class="page-item ${this.currentPage === totalPages ? 'disabled' : ''}">
+                                <a class="page-link next" href="#" data-page="${this.currentPage + 1}">
+                                    <i class="fas fa-chevron-right"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                `;
+
+                container.innerHTML = paginationHTML;
+
+                // Adicionar event listeners
+                container.querySelectorAll('.page-link').forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        if (!e.target.closest('.disabled')) {
+                            this.currentPage = parseInt(e.target.closest('.page-link').dataset.page);
+                            this.renderOrders();
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }
+                    });
+                });
+            }
+
+            updateCounts() {
+                const counts = {
+                    all: this.orders.length,
+                    pending: this.orders.filter(o => o.status === 'pending').length,
+                    processing: this.orders.filter(o => o.status === 'processing').length,
+                    shipped: this.orders.filter(o => o.status === 'shipped').length,
+                    delivered: this.orders.filter(o => o.status === 'delivered').length,
+                    cancelled: this.orders.filter(o => o.status === 'cancelled').length
+                };
+
+                Object.entries(counts).forEach(([status, count]) => {
+                    const element = document.getElementById(`count${status.charAt(0).toUpperCase() + status.slice(1)}`);
+                    if (element) {
+                        element.textContent = count;
+                    }
+                });
+            }
+
+            updateStats() {
+                const totalOrders = this.orders.length;
+                const totalValue = this.orders.reduce((sum, order) => sum + order.summary.total, 0);
+                const pendingOrders = this.orders.filter(o => ['pending', 'processing'].includes(o.status)).length;
+                const pendingReviews = this.orders
+                    .filter(o => o.status === 'delivered')
+                    .reduce((sum, order) => sum + order.items.filter(item => !item.reviewed).length, 0);
+
+                document.getElementById('totalOrders').textContent = totalOrders;
+                document.getElementById('totalValue').textContent = `MT ${this.formatPrice(totalValue)}`;
+                document.getElementById('pendingOrders').textContent = pendingOrders;
+                document.getElementById('pendingReviews').textContent = pendingReviews;
+            }
+
+            async showOrderDetails(orderId) {
+                const order = this.orders.find(o => o.id === orderId);
+                if (!order) return;
+
+                const modal = document.getElementById('orderDetailsModal');
+                const content = document.getElementById('orderDetailsContent');
+
+                content.innerHTML = this.getOrderDetailsHTML(order);
+
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+
+                // Configurar event listeners para o modal
+                this.setupOrderDetailsEvents(order);
+            }
+
+            getOrderDetailsHTML(order) {
+                const statusHistory = order.statusHistory || [];
+                const currentStatus = this.getStatusText(order.status);
+                const statusClass = `status-${order.status}`;
+
+                return `
+                    <div class="order-details-view">
+                        <!-- Header -->
+                        <div class="order-details-header">
+                            <div class="order-info">
+                                <h4>Pedido ${order.id}</h4>
+                                <div class="order-meta">
+                                    <span><i class="far fa-calendar"></i> Realizado em ${this.formatDateTime(order.createdAt)}</span>
+                                    <span class="order-status ${statusClass}">${currentStatus}</span>
+                                </div>
+                            </div>
+                            <div class="order-total">
+                                <span>Total do Pedido:</span>
+                                <span class="total-amount">MT ${this.formatPrice(order.summary.total)}</span>
+                            </div>
+                        </div>
+
+                        <!-- Timeline -->
+                        <div class="tracking-timeline">
+                            ${this.getTrackingTimelineHTML(order)}
+                        </div>
+
+                        <!-- Two Column Layout -->
+                        <div class="order-details-grid">
+                            <!-- Left Column -->
+                            <div class="order-details-column">
+                                <!-- Products -->
+                                <div class="order-section">
+                                    <h4>Produtos</h4>
+                                    <div class="products-list">
+                                        ${order.items.map(item => `
+                                            <div class="product-detail-item">
+                                                <div class="product-image">
+                                                    <img src="${item.image}" alt="${item.name}">
+                                                </div>
+                                                <div class="product-info">
+                                                    <h5>${item.name}</h5>
+                                                    <div class="product-meta">
+                                                        <span>Quantidade: ${item.quantity}</span>
+                                                        <span>Preço unitário: MT ${this.formatPrice(item.price)}</span>
+                                                        <span>Subtotal: MT ${this.formatPrice(item.price * item.quantity)}</span>
+                                                    </div>
+                                                    <div class="seller-info">
+                                                        <i class="fas fa-store"></i>
+                                                        <span>${item.sellerName}</span>
+                                                    </div>
+                                                    ${!item.reviewed && order.status === 'delivered' ? `
+                                                        <button class="btn btn-text review-product" 
+                                                                data-order="${order.id}" 
+                                                                data-product="${item.productId}">
+                                                            <i class="far fa-star"></i>
+                                                            Avaliar este produto
+                                                        </button>
+                                                    ` : ''}
+                                                </div>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+
+                                <!-- Summary -->
+                                <div class="order-section">
+                                    <h4>Resumo do Pedido</h4>
+                                    <div class="summary-details">
+                                        <div class="summary-row">
+                                            <span>Subtotal dos produtos:</span>
+                                            <span>MT ${this.formatPrice(order.summary.subtotal)}</span>
+                                        </div>
+                                        <div class="summary-row">
+                                            <span>Frete:</span>
+                                            <span>MT ${this.formatPrice(order.summary.shipping)}</span>
+                                        </div>
+                                        <div class="summary-row">
+                                            <span>IVA (17%):</span>
+                                            <span>MT ${this.formatPrice(order.summary.tax)}</span>
+                                        </div>
+                                        ${order.summary.discount > 0 ? `
+                                            <div class="summary-row">
+                                                <span>Desconto:</span>
+                                                <span class="text-success">-MT ${this.formatPrice(order.summary.discount)}</span>
+                                            </div>
+                                        ` : ''}
+                                        <div class="summary-row total-row">
+                                            <span>Total:</span>
+                                            <span class="total-amount">MT ${this.formatPrice(order.summary.total)}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right Column -->
+                            <div class="order-details-column">
+                                <!-- Shipping -->
+                                <div class="order-section">
+                                    <h4>Entrega</h4>
+                                    <div class="shipping-details">
+                                        <div class="shipping-method">
+                                            <strong>Método:</strong>
+                                            <span>${this.getShippingMethodText(order.shipping.method)}</span>
+                                        </div>
+                                        <div class="shipping-address">
+                                            <strong>Endereço de entrega:</strong>
+                                            <address>
+                                                ${order.shipping.address.name}<br>
+                                                ${order.shipping.address.street}, ${order.shipping.address.number}<br>
+                                                ${order.shipping.address.complement ? order.shipping.address.complement + '<br>' : ''}
+                                                ${order.shipping.address.district}<br>
+                                                ${order.shipping.address.city}, ${order.shipping.address.province}<br>
+                                                ${order.shipping.address.postalCode}<br>
+                                                Telefone: ${order.shipping.address.phone}
+                                            </address>
+                                        </div>
+                                        ${order.shipping.trackingNumber ? `
+                                            <div class="tracking-info">
+                                                <strong>Rastreamento:</strong>
+                                                <div class="tracking-details">
+                                                    <span>Código: ${order.shipping.trackingNumber}</span>
+                                                    <span>Transportadora: ${order.shipping.carrier}</span>
+                                                </div>
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                </div>
+
+                                <!-- Payment -->
+                                <div class="order-section">
+                                    <h4>Pagamento</h4>
+                                    <div class="payment-details">
+                                        <div class="payment-method">
+                                            <strong>Método:</strong>
+                                            <span>${this.getPaymentMethodText(order.payment.method)}</span>
+                                        </div>
+                                        <div class="payment-status">
+                                            <strong>Status:</strong>
+                                            <span class="status-${order.payment.status}">
+                                                ${order.payment.status === 'paid' ? 'Pago' : 'Pendente'}
+                                            </span>
+                                        </div>
+                                        <div class="payment-info">
+                                            <strong>Transação:</strong>
+                                            <span>${order.payment.transactionId}</span>
+                                        </div>
+                                        <div class="payment-date">
+                                            <strong>Data do pagamento:</strong>
+                                            <span>${this.formatDateTime(order.payment.paidAt)}</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Notes -->
+                                ${order.notes ? `
+                                    <div class="order-section">
+                                        <h4>Observações</h4>
+                                        <div class="order-notes">
+                                            <p>${order.notes}</p>
+                                        </div>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="order-details-actions">
+                            <button class="btn btn-primary buy-again" data-order="${order.id}">
+                                <i class="fas fa-redo"></i>
+                                Comprar Novamente
+                            </button>
+                            ${['pending', 'processing'].includes(order.status) ? `
+                                <button class="btn btn-outline cancel-order" data-order="${order.id}">
+                                    <i class="fas fa-times"></i>
+                                    Cancelar Pedido
+                                </button>
+                            ` : ''}
+                            <a href="#" class="btn btn-text download-invoice" data-order="${order.id}">
+                                <i class="fas fa-download"></i>
+                                Baixar Fatura
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }
+
+            getTrackingTimelineHTML(order) {
+                const steps = [
+                    { status: 'pending', label: 'Pedido Recebido', icon: 'fa-shopping-cart' },
+                    { status: 'processing', label: 'Processando', icon: 'fa-cog' },
+                    { status: 'shipped', label: 'Enviado', icon: 'fa-truck' },
+                    { status: 'delivered', label: 'Entregue', icon: 'fa-check-circle' }
+                ];
+
+                const currentStatusIndex = steps.findIndex(step => step.status === order.status);
+                
+                return steps.map((step, index) => {
+                    let statusClass = '';
+                    if (index < currentStatusIndex) {
+                        statusClass = 'completed';
+                    } else if (index === currentStatusIndex) {
+                        statusClass = 'active';
+                    }
+
+                    return `
+                        <div class="tracking-step ${statusClass}">
+                            <div class="step-icon">
+                                <i class="fas ${step.icon}"></i>
+                            </div>
+                            <div class="step-label">${step.label}</div>
+                            ${order.statusHistory?.find(h => h.status === step.status)?.date ? `
+                                <div class="step-date">
+                                    ${this.formatDate(order.statusHistory.find(h => h.status === step.status).date)}
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            setupOrderDetailsEvents(order) {
+                // Botões dentro do modal
+                const modal = document.getElementById('orderDetailsModal');
+                
+                modal.querySelectorAll('.buy-again').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        this.buyAgain(order.id);
+                    });
+                });
+
+                modal.querySelectorAll('.cancel-order').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        this.cancelOrder(order.id);
+                    });
+                });
+
+                modal.querySelectorAll('.review-product').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const productId = e.currentTarget.dataset.product;
+                        this.showReviewModal(order.id, productId);
+                    });
+                });
+
+                modal.querySelectorAll('.download-invoice').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        this.downloadInvoice(order.id);
+                    });
+                });
+
+                // Imprimir
+                document.getElementById('printOrder').addEventListener('click', () => {
+                    this.printOrder(order.id);
+                });
+            }
+
+            showTracking(orderId) {
+                const order = this.orders.find(o => o.id === orderId);
+                if (!order || !order.shipping.trackingNumber) return;
+
+                alert(`Rastreamento para pedido ${order.id}:\nCódigo: ${order.shipping.trackingNumber}\nTransportadora: ${order.shipping.carrier}\n\nAcompanhe no site da transportadora.`);
+            }
+
+            async buyAgain(orderId) {
+                const order = this.orders.find(o => o.id === orderId);
+                if (!order) return;
+
+                // Adicionar todos os produtos ao carrinho
+                for (const item of order.items) {
+                    if (window.CartSystem) {
+                        window.CartSystem.addToCart(item.productId, item.quantity);
+                    }
+                }
+
+                this.showToast('Produtos adicionados ao carrinho!', 'success');
+                
+                // Redirecionar para o carrinho após um breve delay
+                setTimeout(() => {
+                    window.location.href = 'cart.html';
+                }, 1500);
+            }
+
+            async cancelOrder(orderId) {
+                const order = this.orders.find(o => o.id === orderId);
+                if (!order) return;
+
+                // Verificar se pode cancelar
+                if (!['pending', 'processing'].includes(order.status)) {
+                    this.showToast('Este pedido não pode ser cancelado', 'error');
+                    return;
+                }
+
+                if (!confirm(`Tem certeza que deseja cancelar o pedido ${orderId}?`)) {
+                    return;
+                }
+
+                try {
+                    // Atualizar status do pedido
+                    order.status = 'cancelled';
+                    order.updatedAt = new Date().toISOString();
+                    order.statusHistory.push({
+                        status: 'cancelled',
+                        date: new Date().toISOString(),
+                        note: 'Pedido cancelado pelo cliente'
+                    });
+
+                    // Salvar no localStorage
+                    if (this.currentUser) {
+                        localStorage.setItem(`orders_${this.currentUser.id}`, JSON.stringify(this.orders));
+                    }
+
+                    // Atualizar UI
+                    this.renderOrders();
+                    this.updateStats();
+                    this.updateCounts();
+
+                    this.showToast('Pedido cancelado com sucesso', 'success');
+
+                    // Fechar modal se estiver aberto
+                    document.getElementById('orderDetailsModal').classList.remove('active');
+                    document.body.style.overflow = '';
+
+                } catch (error) {
+                    console.error('Error cancelling order:', error);
+                    this.showToast('Erro ao cancelar pedido', 'error');
+                }
+            }
+
+            showReviewModal(orderId, productId = null) {
+                const order = this.orders.find(o => o.id === orderId);
+                if (!order) return;
+
+                const modal = document.getElementById('reviewModal');
+                if (!modal) return;
+
+                // Se productId for especificado, avaliar apenas esse produto
+                // Caso contrário, avaliar todos os produtos não avaliados
+                const productsToReview = productId 
+                    ? [order.items.find(item => item.productId === productId)]
+                    : order.items.filter(item => !item.reviewed);
+
+                if (productsToReview.length === 0) {
+                    this.showToast('Todos os produtos já foram avaliados', 'info');
+                    return;
+                }
+
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+
+                // Configurar formulário
+                const reviewForm = document.getElementById('reviewForm');
+                reviewForm.dataset.order = orderId;
+                reviewForm.dataset.products = JSON.stringify(productsToReview.map(p => p.productId));
+            }
+
+            setRating(rating) {
+                document.getElementById('reviewRating').value = rating;
+                
+                const stars = document.querySelectorAll('.rating-stars.editable i');
+                stars.forEach((star, index) => {
+                    if (index < rating) {
+                        star.classList.remove('far');
+                        star.classList.add('fas');
+                    } else {
+                        star.classList.remove('fas');
+                        star.classList.add('far');
+                    }
+                });
+            }
+
+            async submitReview() {
+                const form = document.getElementById('reviewForm');
+                const orderId = form.dataset.order;
+                const productIds = JSON.parse(form.dataset.products);
+                const rating = parseInt(document.getElementById('reviewRating').value);
+                const title = document.getElementById('reviewTitle').value.trim();
+                const text = document.getElementById('reviewText').value.trim();
+                const anonymous = document.getElementById('reviewAnonymous').checked;
+
+                if (!title || !text) {
+                    this.showToast('Por favor, preencha todos os campos obrigatórios', 'error');
+                    return;
+                }
+
+                try {
+                    // Salvar avaliação (em produção, seria uma chamada à API)
+                    const order = this.orders.find(o => o.id === orderId);
+                    if (!order) return;
+
+                    // Marcar produtos como avaliados
+                    productIds.forEach(productId => {
+                        const item = order.items.find(item => item.productId === productId);
+                        if (item) {
+                            item.reviewed = true;
+                        }
+                    });
+
+                    // Salvar no localStorage
+                    if (this.currentUser) {
+                        localStorage.setItem(`orders_${this.currentUser.id}`, JSON.stringify(this.orders));
+                    }
+
+                    // Fechar modal
+                    document.getElementById('reviewModal').classList.remove('active');
+                    document.body.style.overflow = '';
+
+                    // Resetar formulário
+                    form.reset();
+                    this.setRating(5);
+
+                    // Atualizar UI
+                    this.renderOrders();
+
+                    this.showToast('Avaliação enviada com sucesso! Obrigado pelo feedback.', 'success');
+
+                } catch (error) {
+                    console.error('Error submitting review:', error);
+                    this.showToast('Erro ao enviar avaliação', 'error');
+                }
+            }
+
+            downloadInvoice(orderId) {
+                const order = this.orders.find(o => o.id === orderId);
+                if (!order) return;
+
+                // Criar conteúdo da fatura
+                const content = `
+                    FATURA - Xhalunga Inc.
+                    =================================
+                    
+                    Número da Fatura: ${order.id}
+                    Data: ${this.formatDateTime(order.createdAt)}
+                    Cliente: ${this.currentUser?.name || 'Cliente'}
+                    
+                    =================================
+                    DETALHES DO PEDIDO
+                    =================================
+                    
+                    ${order.items.map((item, index) => `
+                    ${index + 1}. ${item.name}
+                       Quantidade: ${item.quantity}
+                       Preço unitário: MT ${this.formatPrice(item.price)}
+                       Subtotal: MT ${this.formatPrice(item.price * item.quantity)}
+                       Vendedor: ${item.sellerName}
+                    `).join('\n')}
+                    
+                    =================================
+                    RESUMO
+                    =================================
+                    
+                    Subtotal: MT ${this.formatPrice(order.summary.subtotal)}
+                    Frete: MT ${this.formatPrice(order.summary.shipping)}
+                    IVA (17%): MT ${this.formatPrice(order.summary.tax)}
+                    ${order.summary.discount > 0 ? `Desconto: MT ${this.formatPrice(order.summary.discount)}\n` : ''}
+                    TOTAL: MT ${this.formatPrice(order.summary.total)}
+                    
+                    =================================
+                    INFORMAÇÕES DE ENTREGA
+                    =================================
+                    
+                    ${order.shipping.address.name}
+                    ${order.shipping.address.street}, ${order.shipping.address.number}
+                    ${order.shipping.address.complement ? order.shipping.address.complement + '\n' : ''}
+                    ${order.shipping.address.district}
+                    ${order.shipping.address.city}, ${order.shipping.address.province}
+                    Telefone: ${order.shipping.address.phone}
+                    
+                    =================================
+                    INFORMAÇÕES DE PAGAMENTO
+                    =================================
+                    
+                    Método: ${this.getPaymentMethodText(order.payment.method)}
+                    Status: ${order.payment.status === 'paid' ? 'Pago' : 'Pendente'}
+                    ID da transação: ${order.payment.transactionId}
+                    
+                    =================================
+                    Obrigado por comprar na Xhalunga Inc.!
+                `;
+
+                // Criar e baixar arquivo
+                const blob = new Blob([content], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `fatura-${order.id}.txt`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+
+            printOrder(orderId) {
+                const order = this.orders.find(o => o.id === orderId);
+                if (!order) return;
+
+                const printWindow = window.open('', '_blank');
+                printWindow.document.write(`
+                    <!DOCTYPE html>
+                    <html>
+                    <head>
+                        <title>Fatura ${order.id}</title>
+                        <style>
+                            body { font-family: Arial, sans-serif; margin: 20px; }
+                            .header { text-align: center; margin-bottom: 30px; }
+                            .header h1 { color: #2E7D32; margin: 0; }
+                            .section { margin-bottom: 20px; }
+                            table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+                            th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+                            th { background: #f5f5f5; }
+                            .total { font-weight: bold; font-size: 1.2em; }
+                            .footer { margin-top: 50px; text-align: center; font-size: 0.9em; color: #666; }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="header">
+                            <h1>Xhalunga Inc.</h1>
+                            <p>Fatura do Pedido</p>
+                        </div>
+                        
+                        <div class="section">
+                            <h2>Pedido ${order.id}</h2>
+                            <p>Data: ${this.formatDateTime(order.createdAt)}</p>
+                            <p>Cliente: ${this.currentUser?.name || 'Cliente'}</p>
+                        </div>
+                        
+                        <div class="section">
+                            <h3>Produtos</h3>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Produto</th>
+                                        <th>Quantidade</th>
+                                        <th>Preço Unitário</th>
+                                        <th>Subtotal</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${order.items.map(item => `
+                                        <tr>
+                                            <td>${item.name}</td>
+                                            <td>${item.quantity}</td>
+                                            <td>MT ${this.formatPrice(item.price)}</td>
+                                            <td>MT ${this.formatPrice(item.price * item.quantity)}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="section">
+                            <h3>Resumo</h3>
+                            <p>Subtotal: MT ${this.formatPrice(order.summary.subtotal)}</p>
+                            <p>Frete: MT ${this.formatPrice(order.summary.shipping)}</p>
+                            <p>IVA (17%): MT ${this.formatPrice(order.summary.tax)}</p>
+                            ${order.summary.discount > 0 ? `<p>Desconto: -MT ${this.formatPrice(order.summary.discount)}</p>` : ''}
+                            <p class="total">Total: MT ${this.formatPrice(order.summary.total)}</p>
+                        </div>
+                        
+                        <div class="footer">
+                            <p>Obrigado por comprar na Xhalunga Inc.!</p>
+                            <p>Para dúvidas, contacte: suporte@xhalunga.co.mz</p>
+                        </div>
+                    </body>
+                    </html>
+                `);
+                printWindow.document.close();
+                printWindow.print();
+            }
+
+            // Helper methods
+            getStatusText(status) {
+                const statusMap = {
+                    'pending': 'Pendente',
+                    'processing': 'Processando',
+                    'shipped': 'Enviado',
+                    'delivered': 'Entregue',
+                    'cancelled': 'Cancelado',
+                    'refunded': 'Reembolsado'
+                };
+                return statusMap[status] || status;
+            }
+
+            getShippingMethodText(method) {
+                const methodMap = {
+                    'standard': 'Entrega Padrão (3-5 dias úteis)',
+                    'express': 'Entrega Expressa (1-2 dias úteis)',
+                    'pickup': 'Retirada na Loja'
+                };
+                return methodMap[method] || method;
+            }
+
+            getPaymentMethodText(method) {
+                const methodMap = {
+                    'mpesa': 'M-Pesa',
+                    'emola': 'e-Mola',
+                    'visa': 'Cartão Visa',
+                    'mastercard': 'Cartão Mastercard',
+                    'cash': 'Dinheiro na Entrega'
+                };
+                return methodMap[method] || method;
+            }
+
+            getSellerCount(items) {
+                const sellers = new Set(items.map(item => item.sellerId));
+                return sellers.size;
+            }
+
+            formatDate(dateString) {
+                const date = new Date(dateString);
+                return date.toLocaleDateString('pt-MZ', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric'
+                });
+            }
+
+            formatDateTime(dateString) {
+                const date = new Date(dateString);
+                return date.toLocaleDateString('pt-MZ', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            }
+
+            formatPrice(price) {
+                return new Intl.NumberFormat('pt-MZ', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                }).format(price);
+            }
+
+            showToast(message, type = 'info') {
+                const toast = document.createElement('div');
+                toast.className = `toast toast-${type}`;
+                toast.innerHTML = `
+                    <div class="toast-content">
+                        <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                        <span>${message}</span>
+                    </div>
+                    <button class="toast-close">&times;</button>
+                `;
+
+                const container = document.getElementById('toastContainer') || this.createToastContainer();
+                container.appendChild(toast);
+
+                setTimeout(() => {
+                    toast.classList.add('fade-out');
+                    setTimeout(() => toast.remove(), 300);
+                }, 5000);
+
+                const closeBtn = toast.querySelector('.toast-close');
+                closeBtn.addEventListener('click', () => toast.remove());
+            }
+
+            createToastContainer() {
+                const container = document.createElement('div');
+                container.id = 'toastContainer';
+                container.className = 'toast-container';
+                document.body.appendChild(container);
+                return container;
+            }
+        }
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            window.OrdersSystem = new OrdersSystem();
+        });
+    </script>
+</body>
+</html>

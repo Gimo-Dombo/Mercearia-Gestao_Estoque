@@ -1,0 +1,125 @@
+/* Dispositivos móveis (até 480px) */
+@media (max-width: 480px) {
+  /* Ajustes gerais */
+  body {
+    font-size: 14px;
+  }
+  
+  .container {
+    padding: 10px;
+  }
+  
+  /* Header mobile */
+  .header-content {
+    padding: 10px 0;
+  }
+  
+  .logo {
+    font-size: 1.1rem;
+  }
+  
+  .logo i {
+    font-size: 1.3rem;
+  }
+  
+  /* Menu mobile */
+  .nav-menu {
+    position: fixed;
+    top: 60px;
+    left: -100%;
+    width: 80%;
+    height: calc(100vh - 60px);
+    background: var(--primary-dark);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+    transition: all 0.3s ease;
+    z-index: 99;
+  }
+  
+  .nav-menu.active {
+    left: 0;
+  }
+  
+  .menu-toggle {
+    display: block;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+  
+  /* Cards em mobile */
+  .card-container {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .card {
+    flex-direction: row;
+    padding: 15px;
+  }
+  
+  .card-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 1.2rem;
+  }
+  
+  /* Tabela em mobile */
+  .recent-sales {
+    padding: 15px 10px;
+    overflow-x: auto;
+  }
+  
+  table {
+    min-width: 600px;
+  }
+  
+  th, td {
+    padding: 8px;
+    font-size: 0.85rem;
+  }
+  
+  /* Botões em mobile */
+  .btn {
+    padding: 8px 15px;
+    font-size: 0.8rem;
+  }
+}
+
+/* Tablets (481px a 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  /* Ajustes gerais */
+  .container {
+    padding: 15px;
+  }
+  
+  /* Cards em tablet */
+  .card-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .card {
+    padding: 18px;
+  }
+  
+  /* Tabela em tablet */
+  .recent-sales {
+    padding: 20px;
+  }
+  
+  th, td {
+    padding: 10px 12px;
+  }
+  
+  /* Menu em tablet */
+  .nav-menu {
+    gap: 15px;
+  }
+  
+  .nav-item {
+    font-size: 0.9rem;
+  }
+}

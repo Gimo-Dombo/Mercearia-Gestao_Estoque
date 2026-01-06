@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Recuperação de Senha</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="manifest.json">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('img/fundo-tematico.jpg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .recuperacao-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.4);
+            width: 100%;
+            max-width: 400px;
+            animation: fadeIn 1s ease-in-out;
+        }
+        h2 {
+            text-align: center;
+            color: #2d572c;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-top: 12px;
+            color: #333;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 4px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+        input:focus {
+            border-color: #2d572c;
+            outline: none;
+            box-shadow: 0 0 8px rgba(45, 87, 44, 0.5);
+        }
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background-color: #2d572c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #3e8e41;
+        }
+        .mensagem {
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+            color: red;
+            margin-top: 10px;
+        }
+        .actions {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .actions a {
+            color: #2d572c;
+            text-decoration: none;
+            font-weight: bold;
+        }   
+        .actions a:hover {
+            text-decoration: underline;
+        }   
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }       
+        @media (max-width: 480px) {
+            .recuperacao-container {
+                width: 90%;
+                padding: 20px;
+            }
+            h2 {
+                font-size: 1.5em;
+            }
+            button {
+                font-size: 14px;
+            }
+        }       
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('img/fundo-tematico-dark.jpg') no-repeat center center fixed;
+            }
+            .recuperacao-container {
+                background: rgba(50, 50, 50, 0.95);
+                color: #fff;
+            }
+            input {
+                border-color: #555;
+                background-color: #333;
+                color: #fff;
+            }
+            input:focus {
+                border-color: #2d572c;
+                box-shadow: 0 0 8px rgba(45, 87, 44, 0.5);
+            }
+            button {
+                background-color: #3e8e41;
+            }
+        }       
+        @media (prefers-color-scheme: light) {
+            body {
+                background: linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url('img/fundo-tematico-light.jpg') no-repeat center center fixed;
+            }
+            .recuperacao-container {
+                background: rgba(255, 255, 255, 0.95);
+                color: #000;
+            }
+            input {
+                border-color: #ccc;
+                background-color: #f9f9f9;
+                color: #000;
+            }
+            input:focus {
+                border-color: #2d572c;
+                box-shadow: 0 0 8px rgba(45, 87, 44, 0.5);
+            }
+            button {
+                background-color: #2d572c;
+            }
+        }       
+
+        /* Animação de fade-in */
+        body, .recuperacao-container {
+            animation: fadeIn 1s ease-in-out;
+        }       
+        .recuperacao-container {
+            animation-delay: 0.5s;
+        }   
+        .recuperacao-container h2 {
+            animation-delay: 0.7s;
+        }   
+        .recuperacao-container form {
+            animation-delay: 0.9s;
+        }   
+        .recuperacao-container input, .recuperacao-container button {
+            animation-delay: 1.1s;
+        }   
+        .recuperacao-container .actions {
+            animation-delay: 1.3s;
+        }   
+
+
+    </style>
+</head>
+<body>
+    <div class="recuperacao-container">
+        <h2>Recuperação de Senha</h2>
+        <p style="text-align: center; color: #555;">Digite seu e-mail ou nome de usuário para receber um link de redefinição</p>
+
+        <form id="recuperarForm">
+            <label for="email">Email ou Nome de Usuário</label>
+            <input type="text" id="email" name="email" required>
+
+            <button type="submit">Enviar Link</button>
+        </form>
+
+        <div class="mensagem" id="mensagem"></div>
+
+        <div class="actions">
+            <p>Já tem uma conta? <a href="login.html">Faça login</a></p>    
+            <p>Não tem uma conta? <a href="cadastro_usuario.html">Cadastre-se</a></p>
+        </div>  
+        <div class="actions">
+            <p>Voltar ao <a href="index.html">Início</a></p>        
+            <p>Ou</p>   
+            <p>Voltar ao <a href="index.html">Menu Principal</a></p>    
+        <p>Ou</p>   
+        <p>Voltar ao <a href="index.html">Painel de Controle</a></p>
+        <p>Ou</p>
+        <p>Voltar ao <a href="index.html">Dashboard</a></p>
+        <p>Ou</p>   
+            <p><a href="login.html">Voltar ao Login</a></p>
+        </div>
+
+        <p style="text-align: center; color: #555;">Versão 1.0.0</p>        
+        <p style="text-align: center; color: #555;">Desenvolvido por Jimo Dombo</p> 
+
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $("#recuperarForm").submit(function(event) {
+                event.preventDefault();
+
+                let email = $("#email").val();
+                if (!email) {
+                    $("#mensagem").text("⚠ Preencha o campo corretamente!");
+                    return;
+                }
+
+                $.ajax({
+                    url: "recuperar_senha.php",
+                    type: "POST",
+                    data: { email: email },
+                    success: function(response) {
+                        $("#mensagem").text(response.mensagem);
+                    },
+                    error: function() {
+                        $("#mensagem").text("❌ Erro ao processar a solicitação.");
+                    }
+                });
+            });
+        });
+        function handleSubmit(event) {
+            event.preventDefault();
+            const email = document.getElementById('email').value;
+            const senha = document.getElementById('senha').value;
+
+            if (!email || !senha) {
+                alert('⚠ Preencha todos os campos corretamente!');
+                return;
+            }
+
+            document.getElementById('loginBtn').disabled = true;
+            document.getElementById('loginBtn').textContent = 'Entrando...';
+
+            // Simulação de envio de dados
+            setTimeout(() => {
+                alert('Login realizado com sucesso!');
+                document.getElementById('loginBtn').disabled = false;
+                document.getElementById('loginBtn').textContent = 'Entrar';
+            }, 2000);
+        }   
+
+        
+    </script>
+</body>
+</html>

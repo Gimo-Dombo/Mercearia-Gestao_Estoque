@@ -1,0 +1,280 @@
+/* ==============================================
+   VARIÁVEIS GLOBAIS
+   ============================================== */
+:root {
+  --azul-primario: #1a73e8;
+  --azul-escuro: #0d47a1;
+  --azul-claro: #63a4ff;
+  --branco: #ffffff;
+  --cinza-claro: #f5f5f5;
+  --cinza-medio: #e0e0e0;
+  --cinza-escuro: #757575;
+  --preto: #212121;
+  --verde: #4caf50;
+  --vermelho: #f44336;
+  --sombra: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --transicao: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* ==============================================
+   ESTILOS BASE
+   ============================================== */
+body {
+  font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', sans-serif;
+  line-height: 1.6;
+  color: var(--preto);
+  background-color: var(--cinza-claro);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: var(--branco);
+  border-radius: 8px;
+  box-shadow: var(--sombra);
+}
+
+/* ==============================================
+   CABEÇALHO DA VENDA
+   ============================================== */
+.venda-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid var(--azul-claro);
+}
+
+.venda-header h1 {
+  color: var(--azul-escuro);
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.venda-meta {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  color: var(--cinza-escuro);
+  font-size: 0.9rem;
+}
+
+.venda-status {
+  color: var(--verde);
+  font-weight: 500;
+}
+
+/* ==============================================
+   LAYOUT EM GRID
+   ============================================== */
+.venda-details-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+  .venda-details-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ==============================================
+   CARDS DE INFORMAÇÃO
+   ============================================== */
+.venda-info-card,
+.cliente-info-card {
+  background: var(--branco);
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: var(--sombra);
+  border-top: 4px solid var(--azul-primario);
+}
+
+.venda-info-card h2,
+.cliente-info-card h2 {
+  color: var(--azul-primario);
+  font-size: 1.25rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ==============================================
+   GRADE DE INFORMAÇÕES
+   ============================================== */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px dashed var(--cinza-claro);
+}
+
+.info-label {
+  font-weight: 500;
+  color: var(--azul-escuro);
+}
+
+.info-value {
+  color: var(--preto);
+}
+
+.total-price {
+  font-weight: 700;
+  color: var(--azul-primario);
+}
+
+/* ==============================================
+   TABELA DE ITENS
+   ============================================== */
+.itens-venda-card {
+  background: var(--branco);
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: var(--sombra);
+  margin-bottom: 2rem;
+  border-top: 4px solid var(--azul-primario);
+}
+
+.itens-venda-card h2 {
+  color: var(--azul-primario);
+  font-size: 1.25rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.itens-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.itens-table th {
+  background-color: var(--azul-primario);
+  color: var(--branco);
+  padding: 1rem;
+  text-align: left;
+}
+
+.itens-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--cinza-claro);
+}
+
+.itens-table tfoot td {
+  font-weight: 500;
+  padding: 1rem;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.discount {
+  color: var(--vermelho);
+}
+
+/* ==============================================
+   BOTÕES DE AÇÃO
+   ============================================== */
+.venda-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transicao);
+  border: none;
+  text-decoration: none;
+  gap: 0.5rem;
+}
+
+.btn-primary {
+  background-color: var(--azul-primario);
+  color: var(--branco);
+}
+
+.btn-primary:hover {
+  background-color: var(--azul-escuro);
+  transform: translateY(-2px);
+  box-shadow: var(--sombra);
+}
+
+.btn-secondary {
+  background-color: var(--cinza-claro);
+  color: var(--preto);
+}
+
+.btn-secondary:hover {
+  background-color: var(--cinza-medio);
+  transform: translateY(-2px);
+  box-shadow: var(--sombra);
+}
+
+.btn-icon i {
+  font-size: 1rem;
+}
+
+/* ==============================================
+   OBSERVAÇÕES
+   ============================================== */
+.venda-observacoes {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--cinza-claro);
+}
+
+.venda-observacoes h3 {
+  color: var(--azul-escuro);
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.venda-observacoes p {
+  color: var(--preto);
+  line-height: 1.5;
+}
+
+/* ==============================================
+   IMPRESSÃO
+   ============================================== */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .container, .container * {
+    visibility: visible;
+  }
+  .container {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 0;
+    box-shadow: none;
+  }
+  .venda-actions {
+    display: none;
+  }
+  .itens-table {
+    page-break-inside: avoid;
+  }
+}

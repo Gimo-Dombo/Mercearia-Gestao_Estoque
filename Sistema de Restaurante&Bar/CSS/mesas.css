@@ -1,0 +1,978 @@
+/* Estilos para o componente de mesas */
+.tables-card {
+    position: relative;
+}
+
+.header-badges {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.tables-controls {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    gap: 1rem;
+}
+
+.search-box {
+    position: relative;
+    flex: 1;
+    max-width: 300px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 0.5rem 1rem 0.5rem 2rem;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+}
+
+.search-box i {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gray-color);
+}
+
+.tables-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.table-item {
+    background-color: white;
+    border-radius: var(--card-radius);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease;
+    border-top: 3px solid transparent;
+}
+
+body.dark-mode .table-item {
+    background-color: #2d2d2d;
+}
+
+.table-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.table-number {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+body.dark-mode .table-number {
+    color: #f0f0f0;
+}
+
+.table-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex: 1;
+}
+
+.table-status {
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+.table-time, .table-client, .table-capacity {
+    font-size: 0.85rem;
+    color: var(--gray-color);
+}
+
+.table-actions {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+}
+
+/* Status das mesas */
+.status-ocupada {
+    border-top-color: var(--danger-color);
+}
+
+.status-reservada {
+    border-top-color: var(--warning-color);
+}
+
+.status-livre {
+    border-top-color: var(--secondary-color);
+}
+
+/* Modal de detalhes */
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-label {
+    font-size: 0.85rem;
+    color: var(--gray-color);
+}
+
+.detail-value {
+    font-weight: 500;
+}
+
+.orders-section, .history-section {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #eee;
+}
+
+body.dark-mode .orders-section, 
+body.dark-mode .history-section {
+    border-top-color: #444;
+}
+
+.orders-list, .history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+body.dark-mode .order-item {
+    background-color: #333;
+}
+
+.order-id {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.order-status {
+    padding: 0.25rem 0.5rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    text-transform: capitalize;
+}
+
+.order-status.aberto {
+    background-color: rgba(52, 152, 219, 0.1);
+    color: var(--primary-color);
+}
+
+.order-status.preparando {
+    background-color: rgba(241, 196, 15, 0.1);
+    color: var(--warning-color);
+}
+
+.order-status.pronto {
+    background-color: rgba(46, 204, 113, 0.1);
+    color: var(--secondary-color);
+}
+
+.order-status.entregue {
+    background-color: rgba(155, 89, 182, 0.1);
+    color: #9b59b6;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed #eee;
+}
+
+body.dark-mode .history-item {
+    border-bottom-color: #444;
+}
+
+.history-action {
+    text-transform: capitalize;
+}
+
+.history-action.ocupada {
+    color: var(--danger-color);
+}
+
+.history-action.reservada {
+    color: var(--warning-color);
+}
+
+.history-action.liberada {
+    color: var(--secondary-color);
+}
+
+/* Modal de cliente */
+.search-client {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.search-results {
+    max-height: 200px;
+    overflow-y: auto;
+    margin-top: 0.5rem;
+    border: 1px solid #eee;
+    border-radius: 5px;
+    padding: 0.5rem;
+}
+
+body.dark-mode .search-results {
+    border-color: #444;
+}
+
+.client-result {
+    padding: 0.5rem;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.client-result:hover {
+    background-color: #f5f5f5;
+}
+
+body.dark-mode .client-result:hover {
+    background-color: #444;
+}
+
+.client-name {
+    font-weight: 500;
+}
+
+.client-phone {
+    font-size: 0.85rem;
+    color: var(--gray-color);
+}
+
+.no-results, .no-history {
+    text-align: center;
+    padding: 1rem;
+    color: var(--gray-color);
+    font-style: italic;
+}
+
+/* Alertas */
+.alert {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    padding: 1rem 1.5rem;
+    border-radius: 5px;
+    color: white;
+    z-index: 3000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    animation: slideIn 0.3s ease-out;
+}
+
+.alert-success {
+    background-color: var(--secondary-color);
+}
+
+.alert-error {
+    background-color: var(--danger-color);
+}   
+@keyframes slideIn {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}       
+/* Estilos para o botão de ação */  
+.action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: white;
+    background-color: var(--primary-color);
+    transition: background-color 0.2s, transform 0.2s;
+}       
+.action-button:hover {
+    background-color: var(--primary-color-hover);
+    transform: translateY(-2px);
+}   
+.action-button:active {
+    transform: translateY(0);
+}   
+.action-button:disabled {
+    background-color: var(--gray-color);
+    cursor: not-allowed;
+}   
+.action-button i {
+    margin-right: 0.5rem;
+}   
+.action-button span {
+    display: inline-block;
+    transition: opacity 0.2s;
+}   
+.action-button:hover span {
+    opacity: 0.9;
+}   
+.action-button:disabled span {
+    opacity: 0.6;
+}   
+/* Estilos para o botão de fechar */    
+.close-button {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1.25rem;
+    color: var(--gray-color);
+}   
+.close-button:hover {
+    color: var(--dark-color);
+}
+.close-button i {
+    transition: transform 0.2s;
+}   
+.close-button:hover i {
+    transform: rotate(90deg);
+}   
+.close-button:focus {
+    outline: none;
+}   
+/* Estilos para o modal */  
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}   
+.modal-content {
+    background-color: white;
+    border-radius: 10px;
+    padding: 2rem;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    position: relative;
+}   
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}   
+.modal-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--dark-color);
+}   
+.modal-body {
+    max-height: 400px;
+    overflow-y: auto;
+}   
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1rem;
+}   
+.modal-footer .action-button {
+    margin-left: 0.5rem;
+}   
+.modal-footer .close-button {
+    margin-right: 0.5rem;
+}   
+/* Estilos para o botão de ação secundário */
+.secondary-action-button {
+    background-color: var(--secondary-color);
+    color: white;
+}
+.secondary-action-button:hover {
+    background-color: var(--secondary-color-hover);
+}   
+.secondary-action-button:active {
+    transform: translateY(0);
+}   
+.secondary-action-button:disabled {
+    background-color: var(--gray-color);
+    cursor: not-allowed;
+}   
+.secondary-action-button i {
+    margin-right: 0.5rem;
+}   
+.secondary-action-button span {
+    display: inline-block;
+    transition: opacity 0.2s;
+}   
+.secondary-action-button:hover span {
+    opacity: 0.9;
+}   
+.secondary-action-button:disabled span {
+    opacity: 0.6;
+}   
+/* Estilos para o botão de ação primário */
+.primary-action-button {
+    background-color: var(--primary-color);
+    color: white;
+}
+.primary-action-button:hover {
+    background-color: var(--primary-color-hover);
+}   
+.primary-action-button:active {
+    transform: translateY(0);
+}   
+.primary-action-button:disabled {
+    background-color: var(--gray-color);
+    cursor: not-allowed;
+}   
+.primary-action-button i {
+    margin-right: 0.5rem;
+}   
+.primary-action-button span {
+    display: inline-block;
+    transition: opacity 0.2s;
+}   
+.primary-action-button:hover span {
+    opacity: 0.9;
+}   
+.primary-action-button:disabled span {
+    opacity: 0.6;
+}   
+/* Estilos para o botão de ação de exclusão */
+.delete-action-button {
+    background-color: var(--danger-color);
+    color: white;
+}   
+.delete-action-button:hover {
+    background-color: var(--danger-color-hover);
+}   
+.delete-action-button:active {
+    transform: translateY(0);
+}   
+.delete-action-button:disabled {
+    background-color: var(--gray-color);
+    cursor: not-allowed;
+}   
+.delete-action-button i {
+    margin-right: 0.5rem;
+}   
+.delete-action-button span {
+    display: inline-block;
+    transition: opacity 0.2s;
+}   
+.delete-action-button:hover span {
+    opacity: 0.9;
+}   
+.delete-action-button:disabled span {
+    opacity: 0.6;
+}   
+/* Estilos para o botão de ação de edição */
+.edit-action-button {
+    background-color: var(--warning-color);
+    color: white;
+}
+.edit-action-button:hover {
+    background-color: var(--warning-color-hover);
+}   
+.edit-action-button:active {
+    transform: translateY(0);
+}   
+.edit-action-button:disabled {
+    background-color: var(--gray-color);
+    cursor: not-allowed;
+}   
+.edit-action-button i {
+    margin-right: 0.5rem;
+}   
+.edit-action-button span {
+    display: inline-block;
+    transition: opacity 0.2s;
+}   
+.edit-action-button:hover span {
+    opacity: 0.9;
+}   
+.edit-action-button:disabled span {
+    opacity: 0.6;
+}   
+/* Estilos para o botão de ação de confirmação */
+.confirm-action-button {
+    background-color: var(--success-color);
+    color: white;
+}
+.confirm-action-button:hover {
+    background-color: var(--success-color-hover);
+}   
+.confirm-action-button:active {
+    transform: translateY(0);
+}   
+.confirm-action-button:disabled {
+    background-color: var(--gray-color);
+    cursor: not-allowed;
+}   
+.confirm-action-button i {
+    margin-right: 0.5rem;
+}   
+.confirm-action-button span {
+    display: inline-block;
+    transition: opacity 0.2s;
+}   
+.confirm-action-button:hover span {
+    opacity: 0.9;
+}   
+.confirm-action-button:disabled span {
+    opacity: 0.6;
+}           
+/* Estilos para o botão de ação de cancelamento */
+.cancel-action-button {
+    background-color: var(--gray-color);
+    color: white;
+}   
+.cancel-action-button:hover {
+    background-color: var(--gray-color-hover);
+}   
+.cancel-action-button:active {
+    transform: translateY(0);
+}   
+.cancel-action-button:disabled {
+    background-color: var(--light-gray-color);
+    cursor: not-allowed;
+}   
+.cancel-action-button i {
+    margin-right: 0.5rem;
+}   
+.cancel-action-button span {
+    display: inline-block;
+    transition: opacity 0.2s;
+}   
+.cancel-action-button:hover span {
+    opacity: 0.9;
+}   
+.cancel-action-button:disabled span {
+    opacity: 0.6;
+}   
+/* Estilos para o botão de ação de pesquisa */
+.search-action-button {
+    background-color: var(--primary-color);
+    color: white;
+}
+.search-action-button:hover {
+    background-color: var(--primary-color-hover);
+}   
+.search-action-button:active {
+    transform: translateY(0);
+}   
+.search-action-button:disabled {
+    background-color: var(--gray-color);
+    cursor: not-allowed;
+}   
+.search-action-button i {
+    margin-right: 0.5rem;
+}       
+.search-action-button span {
+    display: inline-block;
+    transition: opacity 0.2s;
+}   
+.search-action-button:hover span {
+    opacity: 0.9;
+}   
+.search-action-button:disabled span {
+    opacity: 0.6;
+}   
+/* Estilos para o botão de ação de adicionar */
+.add-action-button {
+    background-color: var(--secondary-color);
+    color: white;
+}   
+.add-action-button:hover {
+    background-color: var(--secondary-color-hover);
+}       
+.add-action-button:active {
+    transform: translateY(0);
+}   
+.add-action-button:disabled {
+    background-color: var(--gray-color);
+    cursor: not-allowed;
+}   
+.add-action-button i {
+    margin-right: 0.5rem;
+}   
+.add-action-button span {
+    display: inline-block;
+    transition: opacity 0.2s;
+}   
+.add-action-button:hover span {
+    opacity: 0.9;
+}   
+.add-action-button:disabled span {
+    opacity: 0.6;
+}   
+/* Estilos para o botão de ação de salvar */
+.save-action-button {
+    background-color: var(--success-color);
+    color: white;
+}
+.save-action-button:hover {
+    background-color: var(--success-color-hover);
+}   
+.save-action-button:active {
+    transform: translateY(0);
+}   
+.save-action-button:disabled {
+    background-color: var(--gray-color);
+    cursor: not-allowed;
+}   
+.save-action-button i {
+    margin-right: 0.5rem;
+}   
+.save-action-button span {
+    display: inline-block;
+    transition: opacity 0.2s;
+}   
+.save-action-button:hover span {
+    opacity: 0.9;
+}   
+.save-action-button:disabled span {
+    opacity: 0.6;
+}   
+/* Estilos para o botão de ação de fechar */
+.close-action-button {
+    background-color: var(--light-gray-color);
+    color: var(--dark-color);
+}       
+.close-action-button:hover {
+    background-color: var(--light-gray-color-hover);
+}   
+.close-action-button:active {
+    transform: translateY(0);
+}   
+.close-action-button:disabled {
+    background-color: var(--gray-color);
+    cursor: not-allowed;
+}   
+.close-action-button i {
+    margin-right: 0.5rem;
+}       
+.close-action-button span {
+    display: inline-block;
+    transition: opacity 0.2s;
+}   
+.close-action-button:hover span {
+    opacity: 0.9;
+}       
+.close-action-button:disabled span {
+    opacity: 0.6;
+}       
+/* Estilos para o botão de ação de limpar */        
+.clear-action-button {
+    background-color: var(--light-gray-color);
+    color: var(--dark-color);
+}   
+.clear-action-button:hover {
+    background-color: var(--light-gray-color-hover);
+}   
+.clear-action-button:active {
+    transform: translateY(0);
+}   
+.clear-action-button:disabled {
+    background-color: var(--gray-color);
+    cursor: not-allowed;
+}   
+.clear-action-button i {
+    margin-right: 0.5rem;
+}   
+.clear-action-button span {
+    display: inline-block;
+    transition: opacity 0.2s;
+}   
+.clear-action-button:hover span {
+    opacity: 0.9;
+}   
+.clear-action-button:disabled span {
+    opacity: 0.6;
+}
+/* Estilos para o botão de ação de atualizar */
+.update-action-button {
+    background-color: var(--primary-color);
+    color: white;
+}
+.update-action-button:hover {
+    background-color: var(--primary-color-hover);
+}   
+.update-action-button:active {
+    transform: translateY(0);
+}   
+.update-action-button:disabled {
+    background-color: var(--gray-color);
+    cursor: not-allowed;
+}   
+.update-action-button i {
+    margin-right: 0.5rem;
+}   
+.update-action-button span {
+    display: inline-block;
+    transition: opacity 0.2s;
+}   
+.update-action-button:hover span {
+    opacity: 0.9;
+}   
+.update-action-button:disabled span {
+    opacity: 0.6;
+}       
+/* Estilos para o botão de ação de visualizar */
+.view-action-button {
+    background-color: var(--secondary-color);
+    color: white;
+}   
+.view-action-button:hover {
+    background-color: var(--secondary-color-hover);
+}   
+.view-action-button:active {
+    transform: translateY(0);
+}
+
+.view-action-button:disabled {
+    background-color: var(--gray-color);
+    cursor: not-allowed;
+}   
+.view-action-button i {
+    margin-right: 0.5rem;
+}   
+.view-action-button span {
+    display: inline-block;
+    transition: opacity 0.2s;
+}   
+.view-action-button:hover span {
+    opacity: 0.9;
+}   
+.view-action-button:disabled span {
+    opacity: 0.6;
+}   
+/* Estilos para o botão de ação de imprimir */
+.print-action-button {
+    background-color: var(--primary-color);
+    color: white;
+}
+.print-action-button:hover {
+    background-color: var(--primary-color-hover);
+}   
+.print-action-button:active {
+    transform: translateY(0);
+}
+.print-action-button:disabled {
+    background-color: var(--gray-color);
+    cursor: not-allowed;
+}   
+.print-action-button i {
+    margin-right: 0.5rem;
+}
+.print-action-button span {
+    display: inline-block;
+    transition: opacity 0.2s;
+}
+.print-action-button:hover span {
+    opacity: 0.9;
+}
+.print-action-button:disabled span {
+    opacity: 0.6;
+}
+/* Estilos para o botão de ação de exportar */
+.export-action-button {
+    background-color: var(--secondary-color);
+    color: white;
+}   
+.export-action-button:hover {
+    background-color: var(--secondary-color-hover);
+}   
+.export-action-button:active {
+    transform: translateY(0);
+}   
+.export-action-button:disabled {
+    background-color: var(--gray-color);
+    cursor: not-allowed;
+}   
+.export-action-button i {
+    margin-right: 0.5rem;
+}   
+.export-action-button span {
+    display: inline-block;
+    transition: opacity 0.2s;
+}       
+.export-action-button:hover span {
+    opacity: 0.9;
+}   
+.export-action-button:disabled span {
+    opacity: 0.6;
+}   
+/* Estilos para o botão de ação de compartilhar */
+.share-action-button {
+    background-color: var(--primary-color);
+    color: white;
+}
+.share-action-button:hover {
+    background-color: var(--primary-color-hover);
+}       
+.share-action-button:active {
+    transform: translateY(0);
+}   
+.share-action-button:disabled {
+    background-color: var(--gray-color);
+    cursor: not-allowed;
+}   
+.share-action-button i {
+    margin-right: 0.5rem;
+}   
+.share-action-button span {
+    display: inline-block;
+    transition: opacity 0.2s;
+}   
+.share-action-button:hover span {
+    opacity: 0.9;
+}   
+.share-action-button:disabled span {
+    opacity: 0.6;
+}   
+/* Estilos para o botão de ação de adicionar ao carrinho */
+.add-to-cart-button {
+    background-color: var(--secondary-color);
+    color: white;
+}
+.add-to-cart-button:hover {
+    background-color: var(--secondary-color-hover);
+}
+
+.add-to-cart-button:active {
+    transform: translateY(0);
+}   
+.add-to-cart-button:disabled {
+    background-color: var(--gray-color);
+    cursor: not-allowed;
+}   
+.add-to-cart-button i {
+    margin-right: 0.5rem;
+}   
+.add-to-cart-button span {
+    display: inline-block;
+    transition: opacity 0.2s;
+}   
+.add-to-cart-button:hover span {
+    opacity: 0.9;
+}   
+.add-to-cart-button:disabled span {
+    opacity: 0.6;
+}   
+/* Estilos para o botão de ação de remover do carrinho */
+.remove-from-cart-button {
+    background-color: var(--danger-color);
+    color: white;
+}       
+.remove-from-cart-button:hover {
+    background-color: var(--danger-color-hover);
+}   
+.remove-from-cart-button:active {
+    transform: translateY(0);
+}   
+.remove-from-cart-button:disabled {
+    background-color: var(--gray-color);
+    cursor: not-allowed;
+}   
+.remove-from-cart-button i {
+    margin-right: 0.5rem;
+}   
+.remove-from-cart-button span {
+    display: inline-block;
+    transition: opacity 0.2s;
+}   
+.remove-from-cart-button:hover span {
+    opacity: 0.9;
+}   
+.remove-from-cart-button:disabled span {
+    opacity: 0.6;
+}
+/* Estilos para o botão de ação de finalizar compra */
+.finalize-purchase-button {
+    background-color: var(--success-color);
+    color: white;
+}   
+.finalize-purchase-button:hover {
+    background-color: var(--success-color-hover);
+}   
+.finalize-purchase-button:active {
+    transform: translateY(0);
+}   
+.finalize-purchase-button:disabled {
+    background-color: var(--gray-color);
+    cursor: not-allowed;
+}       
+.finalize-purchase-button i {
+    margin-right: 0.5rem;
+}       
+.finalize-purchase-button span {
+    display: inline-block;
+    transition: opacity 0.2s;
+}
+.finalize-purchase-button:hover span {
+    opacity: 0.9;
+}
+.finalize-purchase-button:disabled span {
+    opacity: 0.6;
+}
+/* Estilos para o botão de ação de cancelar compra */
+.cancel-purchase-button {
+    background-color: var(--danger-color);
+    color: white;
+}   
+.cancel-purchase-button:hover {
+    background-color: var(--danger-color-hover);
+}   
+.cancel-purchase-button:active {
+    transform: translateY(0);
+}   
+.cancel-purchase-button:disabled {
+    background-color: var(--gray-color);
+    cursor: not-allowed;
+}   
+.cancel-purchase-button i {
+    margin-right: 0.5rem;
+}   
+.cancel-purchase-button span {
+    display: inline-block;
+    transition: opacity 0.2s;
+}   
+.cancel-purchase-button:hover span {
+    opacity: 0.9;
+}   
+.cancel-purchase-button:disabled span {
+    opacity: 0.6;
+}   
+/* Estilos para o botão de ação de atualizar carrinho */
+.update-cart-button {
+    background-color: var(--primary-color);
+    color: white;
+}   

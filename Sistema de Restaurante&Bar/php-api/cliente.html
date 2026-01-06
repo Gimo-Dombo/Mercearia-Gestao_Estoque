@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🍽️ Restaurante & Bar</title>
+  <link rel="stylesheet" href="CSS/estilo3.css">
+
+</head>
+<body>
+
+  <header>
+    <h1>🍽️ Restaurante & Bar</h1>
+  </header>
+
+  <aside>
+    <nav>
+      <ul>
+        <li><a href="#">🏠 Início</a></li>
+        <li><a href="#menu_cardapio">📖 Cardápio</a></li>
+        <li><a href="#menu_bar">🍹 Bar</a></li>
+        <li><a href="#">🛒 Pedidos Online</a></li>
+        <li><a href="#">📍 Localização</a></li>
+        <li><a href="#">📞 Contato / Reservas</a></li>
+        <li><a href="#">👤 Área do Cliente</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+
+<!-- Seção de Pedidos Online -->
+<section id="pedidos_online">
+  <h2>🍽️ Faça seu Pedido Online</h2>
+  
+  <div class="pedido-container">
+    <div class="cardapio-disponivel">
+      <h3>Cardápio Disponível</h3>
+      <div class="filtros">
+        <select id="filtro-categoria">
+          <option value="todos">Todos</option>
+          <option value="Entrada">Entradas</option>
+          <option value="Prato Principal">Pratos Principais</option>
+          <!-- Outras categorias -->
+        </select>
+        <input type="text" id="busca-prato" placeholder="Buscar prato...">
+      </div>
+      
+      <div id="lista-pedidos" class="grid-pedidos"></div>
+    </div>
+    
+    <div class="carrinho">
+      <h3>🛒 Seu Pedido</h3>
+      <div id="itens-carrinho"></div>
+      <div id="resumo-pedido">
+        <p>Subtotal: <span id="subtotal">0.00</span> MZN</p>
+        <p>Taxa de Entrega: <span id="taxa-entrega">0.00</span> MZN</p>
+        <p>Total: <span id="total-pedido">0.00</span> MZN</p>
+      </div>
+      
+      <div id="verificacao-localizacao">
+        <h4>📍 Verificação de Localização</h4>
+        <button id="btn-localizacao">Usar Minha Localização</button>
+        <p id="mensagem-distancia"></p>
+        <div id="mapa" style="height: 200px; display: none;"></div>
+      </div>
+      
+      <form id="form-finalizar-pedido" style="display: none;">
+        <h4>Informações para Entrega</h4>
+        <input type="text" name="nome" placeholder="Seu Nome" required>
+        <input type="tel" name="telefone" placeholder="Telefone" required>
+        <textarea name="endereco" placeholder="Endereço Completo" required></textarea>
+        <textarea name="observacoes" placeholder="Observações"></textarea>
+        
+        <button type="submit">Finalizar Pedido</button>
+      </form>
+    </div>
+  </div>
+</section>
+    </main>
+    
+    <footer>
+        <p>© 2025 Restaurante & Bar. Todos os direitos reservados.</p>
+    </footer>   
+
+<script src="js/cardapio.js"></script>
+
+</body>
+
+</html>

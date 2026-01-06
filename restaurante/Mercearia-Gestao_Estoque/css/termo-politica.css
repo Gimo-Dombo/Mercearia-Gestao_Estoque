@@ -1,0 +1,32 @@
+/* terms-privacy.css */
+.terms-section, .privacy-section {
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.terms-section h2, .privacy-section h2 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.terms-section p, .privacy-section p {
+    line-height: 1.6;
+    color: #555;
+}
+
+.container h1 {
+    color: #2c3e50;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .terms-section, .privacy-section {
+        padding: 15px;
+    }
+}

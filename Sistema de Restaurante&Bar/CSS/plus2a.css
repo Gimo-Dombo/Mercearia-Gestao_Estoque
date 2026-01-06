@@ -1,0 +1,157 @@
+/* Estilos específicos para o caixa */
+
+.caixa-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.caixa-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.caixa-info {
+    display: flex;
+    gap: 15px;
+}
+
+.info-card {
+    background-color: white;
+    border-radius: var(--border-radius);
+    padding: 15px;
+    box-shadow: var(--box-shadow);
+    min-width: 120px;
+    text-align: center;
+}
+
+.info-label {
+    display: block;
+    font-size: 12px;
+    color: var(--gray-color);
+    margin-bottom: 5px;
+}
+
+.info-value {
+    font-weight: 500;
+    font-size: 16px;
+}
+
+.info-card.saldo {
+    background-color: var(--primary-light);
+    border-left: 4px solid var(--primary-color);
+}
+
+.info-card.saldo .info-value {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.btn-fechar-caixa {
+    background-color: var(--danger-color);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition);
+}
+
+.btn-fechar-caixa:hover {
+    background-color: #e6377c;
+}
+
+.caixa-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.venda-form, .servico-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.btn-registrar {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: var(--transition);
+    margin-top: 10px;
+}
+
+.btn-registrar:hover {
+    background-color: var(--secondary-color);
+}
+
+.movimentacoes {
+    grid-column: span 2;
+}
+
+.tabela-movimentacoes {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabela-movimentacoes th {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 12px 15px;
+    text-align: left;
+    font-weight: 500;
+}
+
+.tabela-movimentacoes td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.tabela-movimentacoes tr.entrada td:nth-child(4) {
+    color: var(--success-color);
+    font-weight: 500;
+}
+
+.tabela-movimentacoes tr.saida td:nth-child(4) {
+    color: var(--danger-color);
+    font-weight: 500;
+}
+
+/* Responsividade */
+@media (max-width: 1024px) {
+    .caixa-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .movimentacoes {
+        grid-column: span 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .caixa-header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+    
+    .caixa-info {
+        flex-wrap: wrap;
+    }
+}

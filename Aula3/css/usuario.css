@@ -1,0 +1,219 @@
+/* style.css - Estilo para Cadastro de Usuários */
+
+:root {
+  --azul-primario: #1a73e8;
+  --azul-escuro: #0d47a1;
+  --azul-claro: #63a4ff;
+  --branco: #ffffff;
+  --cinza-claro: #f5f5f5;
+  --cinza-medio: #e0e0e0;
+  --cinza-escuro: #757575;
+  --preto: #212121;
+  --vermelho: #f44336;
+  --verde: #4caf50;
+  --sombra: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --transicao: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Layout Base */
+body {
+  background-color: var(--cinza-claro);
+  font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', sans-serif;
+  line-height: 1.6;
+  color: var(--preto);
+}
+
+.container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: var(--branco);
+  border-radius: 8px;
+  box-shadow: var(--sombra);
+  animation: fadeIn 0.5s ease-out;
+}
+
+h1 {
+  color: var(--azul-escuro);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+h1 i {
+  font-size: 1.5em;
+}
+
+/* Formulário */
+.form-usuario {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-row {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.form-row .form-group {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--azul-escuro);
+  font-weight: 500;
+}
+
+input, select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--cinza-medio);
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: var(--transicao);
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--azul-primario);
+  box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2);
+}
+
+/* Botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transicao);
+  border: none;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background-color: var(--azul-primario);
+  color: var(--branco);
+}
+
+.btn-primary:hover {
+  background-color: var(--azul-escuro);
+  transform: translateY(-2px);
+  box-shadow: var(--sombra);
+}
+
+.btn-secondary {
+  background-color: var(--cinza-medio);
+  color: var(--preto);
+}
+
+.btn-secondary:hover {
+  background-color: var(--cinza-escuro);
+  color: var(--branco);
+  transform: translateY(-2px);
+  box-shadow: var(--sombra);
+}
+
+/* Alertas */
+.alert {
+  padding: 1rem;
+  border-radius: 6px;
+  margin-bottom: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  animation: slideIn 0.3s ease-out;
+}
+
+.alert-danger {
+  background-color: #ffebee;
+  color: #c62828;
+  border-left: 4px solid var(--vermelho);
+}
+
+/* Ícones */
+.fas {
+  font-size: 1rem;
+}
+
+/* Animações */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Efeitos de Senha */
+.password-strength {
+  margin-top: 0.5rem;
+  height: 4px;
+  background-color: var(--cinza-medio);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.strength-indicator {
+  height: 100%;
+  width: 0;
+  transition: width 0.3s ease;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .container {
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+  
+  .form-row {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Efeitos Especiais */
+select option:hover {
+  background-color: var(--azul-primario);
+  color: var(--branco);
+}
+
+input[type="password"] {
+  letter-spacing: 1px;
+}
+
+/* Validação em Tempo Real */
+.invalid {
+  border-color: var(--vermelho);
+}
+
+.valid {
+  border-color: var(--verde);
+}
+
+/* Adicionando estilo ao footer (se necessário) */
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--cinza-escuro);
+  margin-top: 2rem;
+}

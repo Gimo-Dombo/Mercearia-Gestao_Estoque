@@ -1,0 +1,544 @@
+/* =============================================
+   ADMIN HEADER STYLES - AZUL E BRANCO
+   Design profissional para painel administrativo
+   ============================================= */
+
+/* Variáveis de cor */
+:root {
+  --primary-blue: #1a4b8c;
+  --primary-blue-dark: #0d3a73;
+  --primary-blue-light: #2a5c9c;
+  --secondary-blue: #e6f0fa;
+  --accent-gold: #ffc107;
+  --white: #ffffff;
+  --light-gray: #f8f9fa;
+  --medium-gray: #e9ecef;
+  --dark-gray: #343a40;
+  --text-dark: #212529;
+  --text-medium: #495057;
+  --text-light: #f8f9fa;
+  --success-color: #28a745;
+  --warning-color: #ffc107;
+  --danger-color: #dc3545;
+  --info-color: #17a2b8;
+  --shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  --shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+  --transition-fast: 0.15s ease-in-out;
+  --transition: 0.3s ease-in-out;
+}
+
+/* Estrutura base */
+body.admin-dashboard {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--light-gray);
+  color: var(--text-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.admin-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.admin-main {
+  flex: 1;
+  padding-top: 60px;
+  transition: margin var(--transition);
+}
+
+/* Overlay de loading */
+#loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.8);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#loading-overlay .spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid var(--secondary-blue);
+  border-top-color: var(--primary-blue);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Cabeçalho */
+.admin-header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 250px;
+  height: 60px;
+  background-color: var(--white);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  z-index: 800;
+  transition: left var(--transition);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.mobile-menu-toggle {
+  display: none;
+  font-size: 1.25rem;
+  color: var(--primary-blue);
+  cursor: pointer;
+}
+
+.admin-header h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--primary-blue);
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+}
+
+.welcome-message {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-medium);
+}
+
+.welcome-message strong {
+  color: var(--primary-blue);
+}
+
+.last-login {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-medium);
+  opacity: 0.8;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Botão de tema */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 20px;
+  background-color: var(--secondary-blue);
+  transition: background-color var(--transition-fast);
+}
+
+.theme-toggle:hover {
+  background-color: var(--medium-gray);
+}
+
+.theme-toggle i {
+  font-size: 1rem;
+  color: var(--primary-blue);
+}
+
+.theme-toggle i.fa-sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle i.fa-moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle i.fa-sun {
+  display: inline-block;
+}
+
+/* Notificações */
+.notifications-dropdown-container {
+  position: relative;
+}
+
+.notifications {
+  position: relative;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: background-color var(--transition-fast);
+}
+
+.notifications:hover {
+  background-color: var(--secondary-blue);
+}
+
+.notifications i {
+  font-size: 1.25rem;
+  color: var(--primary-blue);
+}
+
+.notifications .badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background-color: var(--danger-color);
+  color: var(--white);
+  border-radius: 50%;
+  font-size: 0.65rem;
+  min-width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+}
+
+.badge.pulse {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.notifications-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 350px;
+  max-height: 500px;
+  overflow-y: auto;
+  background-color: var(--white);
+  border-radius: 8px;
+  box-shadow: var(--shadow-lg);
+  z-index: 900;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all var(--transition-fast);
+}
+
+.notifications-dropdown-container:hover .notifications-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-header {
+  padding: 15px;
+  border-bottom: 1px solid var(--medium-gray);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dropdown-header h4 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--primary-blue);
+}
+
+.mark-all-read {
+  font-size: 0.75rem;
+  color: var(--primary-blue);
+  text-decoration: none;
+}
+
+.mark-all-read:hover {
+  text-decoration: underline;
+}
+
+.notifications-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.notification-item {
+  padding: 12px 15px;
+  border-bottom: 1px solid var(--medium-gray);
+  transition: background-color var(--transition-fast);
+}
+
+.notification-item:hover {
+  background-color: var(--light-gray);
+}
+
+.notification-item.unread {
+  background-color: var(--secondary-blue);
+}
+
+.notification-title {
+  font-weight: 500;
+  margin-bottom: 5px;
+  color: var(--text-dark);
+}
+
+.notification-message {
+  font-size: 0.85rem;
+  color: var(--text-medium);
+  margin-bottom: 5px;
+}
+
+.notification-time {
+  font-size: 0.75rem;
+  color: var(--text-medium);
+  opacity: 0.8;
+}
+
+.dropdown-footer {
+  padding: 10px 15px;
+  text-align: center;
+  border-top: 1px solid var(--medium-gray);
+}
+
+.dropdown-footer a {
+  color: var(--primary-blue);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.dropdown-footer a:hover {
+  text-decoration: underline;
+}
+
+.loading-notifications {
+  padding: 20px;
+  text-align: center;
+  color: var(--text-medium);
+}
+
+/* Menu do usuário */
+.user-dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 20px;
+  transition: background-color var(--transition-fast);
+}
+
+.user-dropdown:hover {
+  background-color: var(--secondary-blue);
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.user-name {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--primary-blue);
+}
+
+.user-dropdown i.fa-chevron-down {
+  font-size: 0.8rem;
+  color: var(--primary-blue);
+  transition: transform var(--transition-fast);
+}
+
+.user-dropdown:hover i.fa-chevron-down {
+  transform: rotate(180deg);
+}
+
+.user-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 200px;
+  background-color: var(--white);
+  border-radius: 8px;
+  box-shadow: var(--shadow-lg);
+  z-index: 900;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all var(--transition-fast);
+}
+
+.user-dropdown:hover .user-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.user-dropdown-menu a {
+  display: block;
+  padding: 10px 15px;
+  color: var(--text-dark);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background-color var(--transition-fast);
+}
+
+.user-dropdown-menu a:hover {
+  background-color: var(--light-gray);
+  color: var(--primary-blue);
+}
+
+.user-dropdown-menu a i {
+  margin-right: 8px;
+  width: 16px;
+  text-align: center;
+  color: var(--primary-blue);
+}
+
+.dropdown-divider {
+  height: 1px;
+  background-color: var(--medium-gray);
+  margin: 5px 0;
+}
+
+.logout-link {
+  color: var(--danger-color) !important;
+}
+
+.logout-link i {
+  color: var(--danger-color) !important;
+}
+
+/* Alertas/mensagens */
+.alert {
+  position: relative;
+  padding: 15px 20px;
+  margin: 15px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.alert.alert-success {
+  background-color: rgba(40, 167, 69, 0.15);
+  border-left: 4px solid var(--success-color);
+  color: var(--success-color);
+}
+
+.alert.alert-danger {
+  background-color: rgba(220, 53, 69, 0.15);
+  border-left: 4px solid var(--danger-color);
+  color: var(--danger-color);
+}
+
+.alert.alert-warning {
+  background-color: rgba(255, 193, 7, 0.15);
+  border-left: 4px solid var(--warning-color);
+  color: var(--warning-color);
+}
+
+.alert.alert-info {
+  background-color: rgba(23, 162, 184, 0.15);
+  border-left: 4px solid var(--info-color);
+  color: var(--info-color);
+}
+
+.close-alert {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 1rem;
+  margin-left: 15px;
+  opacity: 0.7;
+  transition: opacity var(--transition-fast);
+}
+
+.close-alert:hover {
+  opacity: 1;
+}
+
+/* Content wrapper */
+.content-wrapper {
+  padding: 20px;
+}
+
+/* Responsividade */
+@media (max-width: 992px) {
+  .admin-header {
+    left: 0;
+  }
+  
+  .mobile-menu-toggle {
+    display: block;
+  }
+  
+  .welcome-message .last-login {
+    display: none;
+  }
+  
+  .notifications-dropdown {
+    right: -100px;
+    width: 300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-left h1 {
+    font-size: 1.25rem;
+  }
+  
+  .welcome-message {
+    display: none;
+  }
+  
+  .notifications-dropdown {
+    right: -150px;
+  }
+}
+
+@media (max-width: 576px) {
+  .admin-header {
+    padding: 0 10px;
+  }
+  
+  .theme-toggle span {
+    display: none;
+  }
+  
+  .notifications-dropdown {
+    width: 280px;
+    right: -180px;
+  }
+  
+  .user-name {
+    display: none;
+  }
+  
+  .user-dropdown {
+    padding: 5px;
+  }
+}

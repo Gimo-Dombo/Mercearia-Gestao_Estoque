@@ -1,0 +1,304 @@
+/* CSS Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Variáveis de cor */
+:root {
+  --azul-principal: #1a5f7a;
+  --azul-escuro: #0a3d62;
+  --azul-claro: #57c5b6;
+  --branco: #ffffff;
+  --cinza-claro: #f5f5f5;
+  --cinza-medio: #e0e0e0;
+  --cinza-escuro: #555555;
+  --sombra: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilos gerais */
+body {
+  background-color: var(--cinza-claro);
+  color: var(--azul-escuro);
+  line-height: 1.6;
+  padding: 20px;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), 
+                    url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+  min-height: 100vh;
+}
+
+h1 {
+  text-align: center;
+  margin: 30px 0;
+  color: var(--azul-principal);
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+  animation: fadeInDown 0.8s ease-out;
+}
+
+h1::after {
+  content: '';
+  display: block;
+  width: 100px;
+  height: 4px;
+  background: var(--azul-claro);
+  margin: 10px auto;
+  border-radius: 2px;
+}
+
+/* Formulário */
+form {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 30px;
+  background-color: var(--branco);
+  border-radius: 15px;
+  box-shadow: var(--sombra);
+  animation: slideUp 0.6s ease-out;
+  transition: transform 0.3s ease;
+}
+
+form:hover {
+  transform: translateY(-5px);
+}
+
+/* Labels e inputs */
+label {
+  display: block;
+  margin-bottom: 15px;
+  font-weight: 500;
+  color: var(--azul-escuro);
+  transition: all 0.3s ease;
+  position: relative;
+  padding-left: 10px;
+}
+
+label:not(.checkbox-group)::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 0;
+  background-color: var(--azul-claro);
+  transition: height 0.3s ease;
+}
+
+label:not(.checkbox-group):focus-within::before {
+  height: 80%;
+}
+
+input:not([type="checkbox"]),
+select {
+  width: 100%;
+  padding: 12px 15px;
+  margin-top: 8px;
+  border: 2px solid var(--cinza-medio);
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background-color: var(--cinza-claro);
+}
+
+input:not([type="checkbox"]):focus,
+select:focus {
+  border-color: var(--azul-claro);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(87, 197, 182, 0.2);
+  background-color: var(--branco);
+}
+
+/* Checkbox personalizado */
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  margin: 20px 0;
+  cursor: pointer;
+}
+
+.checkbox-group input[type="checkbox"] {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--cinza-medio);
+  border-radius: 5px;
+  margin-right: 10px;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.checkbox-group input[type="checkbox"]:checked {
+  background-color: var(--azul-claro);
+  border-color: var(--azul-claro);
+}
+
+.checkbox-group input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  color: white;
+  font-size: 14px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Botões e ações */
+.actions {
+  text-align: center;
+  margin-top: 30px;
+}
+
+button[type="submit"] {
+  background-color: var(--azul-principal);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+button[type="submit"]:hover {
+  background-color: var(--azul-escuro);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+button[type="submit"]:active {
+  transform: translateY(0);
+}
+
+.actions a {
+  color: var(--azul-principal);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.actions a:hover {
+  color: var(--azul-escuro);
+}
+
+.actions a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background-color: var(--azul-claro);
+  transition: width 0.3s ease;
+}
+
+.actions a:hover::after {
+  width: 100%;
+}
+
+.actions p {
+  margin: 10px 0;
+  color: var(--cinza-escuro);
+}
+
+/* Versão e créditos */
+p[style*="text-align: center"] {
+  margin-top: 30px;
+  font-size: 0.9rem;
+  animation: fadeIn 1s ease-out;
+}
+
+/* Animações */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Efeito de onda no hover dos inputs */
+input:not([type="checkbox"]):focus {
+  animation: wave 0.4s ease-out;
+}
+
+@keyframes wave {
+  0% { box-shadow: 0 0 0 0 rgba(87, 197, 182, 0.4); }
+  100% { box-shadow: 0 0 0 10px rgba(87, 197, 182, 0); }
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  form {
+    padding: 20px;
+  }
+  
+  h1 {
+    font-size: 2rem;
+  }
+  
+  input:not([type="checkbox"]),
+  select {
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+  
+  form {
+    padding: 15px;
+  }
+  
+  h1 {
+    font-size: 1.8rem;
+    margin: 20px 0;
+  }
+  
+  button[type="submit"] {
+    padding: 10px 20px;
+    font-size: 1rem;
+  }
+}
+
+/* Efeito de vidro para o formulário (opcional) */
+form {
+  backdrop-filter: blur(5px);
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}

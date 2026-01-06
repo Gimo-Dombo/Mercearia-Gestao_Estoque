@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FashionHub - Plataforma de E-commerce</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <!-- Header/Navbar -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-crown"></i> FashionHub</h1>
+                <p>Moda, Beleza & Estilo</p>
+            </div>
+            
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Buscar produtos, marcas ou categorias...">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <div class="user-actions">
+                <a href="#" id="loginBtn" class="btn-outline">Entrar</a>
+                <a href="#" id="registerBtn" class="btn-primary">Cadastrar</a>
+                <a href="#" id="cartBtn"><i class="fas fa-shopping-cart"></i> <span class="cart-count">0</span></a>
+                <a href="#" id="liveBtn"><i class="fas fa-video"></i> Lives</a>
+            </div>
+        </div>
+        
+        <nav class="main-nav">
+            <div class="container">
+                <ul class="nav-links">
+                    <li><a href="#"><i class="fas fa-home"></i> Início</a></li>
+                    <li><a href="#"><i class="fas fa-tshirt"></i> Roupas</a></li>
+                    <li><a href="#"><i class="fas fa-shoe-prints"></i> Calçados</a></li>
+                    <li><a href="#"><i class="fas fa-palette"></i> Cosméticos</a></li>
+                    <li><a href="#"><i class="fas fa-gem"></i> Acessórios</a></li>
+                    <li><a href="#"><i class="fas fa-store"></i> Lojas</a></li>
+                    <li><a href="#"><i class="fas fa-fire"></i> Ofertas</a></li>
+                    <li><a href="#" id="becomeSellerBtn"><i class="fas fa-user-tie"></i> Seja Vendedor</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Modal de Login/Registro -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-tabs">
+                <button class="tab-btn active" data-tab="login">Login</button>
+                <button class="tab-btn" data-tab="register">Registrar</button>
+                <button class="tab-btn" data-tab="seller">Registrar como Vendedor</button>
+            </div>
+            
+            <div id="loginTab" class="tab-content active">
+                <h3>Entrar na sua conta</h3>
+                <form id="loginForm">
+                    <input type="email" id="loginEmail" placeholder="Email" required>
+                    <input type="password" id="loginPassword" placeholder="Senha" required>
+                    <button type="submit" class="btn-primary">Entrar</button>
+                </form>
+                <p class="auth-link">Esqueceu a senha? <a href="#">Recuperar</a></p>
+            </div>
+            
+            <div id="registerTab" class="tab-content">
+                <h3>Criar uma conta de cliente</h3>
+                <form id="registerForm">
+                    <input type="text" id="regName" placeholder="Nome completo" required>
+                    <input type="email" id="regEmail" placeholder="Email" required>
+                    <input type="password" id="regPassword" placeholder="Senha" required>
+                    <input type="password" id="regConfirmPassword" placeholder="Confirmar Senha" required>
+                    <button type="submit" class="btn-primary">Criar Conta</button>
+                </form>
+            </div>
+            
+            <div id="sellerTab" class="tab-content">
+                <h3>Registrar como Vendedor</h3>
+                <form id="sellerForm">
+                    <input type="text" id="sellerName" placeholder="Nome da Empresa/Marca" required>
+                    <input type="text" id="sellerOwner" placeholder="Nome do Responsável" required>
+                    <input type="email" id="sellerEmail" placeholder="Email comercial" required>
+                    <input type="password" id="sellerPassword" placeholder="Senha" required>
+                    <input type="text" id="sellerTaxId" placeholder="NIF/BI" required>
+                    <button type="submit" class="btn-primary">Registrar Loja</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Moda que Transforma, Estilo que Conecta</h2>
+                <p>Compre, venda e descubra as últimas tendências em roupas, calçados, cosméticos e acessórios.</p>
+                <div class="hero-btns">
+                    <a href="#products" class="btn-primary">Explorar Produtos</a>
+                    <a href="#" id="startLiveBtn" class="btn-secondary"><i class="fas fa-video"></i> Iniciar Live</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Fashion Hub">
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Streams Section -->
+    <section class="live-streams">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-video"></i> Lives Ativas</h2>
+                <a href="#" class="see-all">Ver todas</a>
+            </div>
+            <div class="streams-grid" id="streamsContainer">
+                <!-- Streams serão carregados via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <h2>Categorias Populares</h2>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3>Roupas</h3>
+                    <p>Vestuário masculino, feminino e infantil</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-shoe-prints"></i>
+                    </div>
+                    <h3>Calçados</h3>
+                    <p>Tênis, sapatos, sandálias e botas</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Cosméticos</h3>
+                    <p>Maquiagem, cuidados com a pele e fragrâncias</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>Acessórios</h3>
+                    <p>Bolsas, joias, relógios e óculos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-header">
+                <h2>Produtos em Destaque</h2>
+                <div class="product-filters">
+                    <select id="categoryFilter">
+                        <option value="all">Todas Categorias</option>
+                        <option value="clothing">Roupas</option>
+                        <option value="shoes">Calçados</option>
+                        <option value="cosmetics">Cosméticos</option>
+                        <option value="accessories">Acessórios</option>
+                    </select>
+                    <select id="sortFilter">
+                        <option value="newest">Mais Recentes</option>
+                        <option value="price_low">Preço: Baixo-Alto</option>
+                        <option value="price_high">Preço: Alto-Baixo</option>
+                        <option value="popular">Mais Populares</option>
+                    </select>
+                </div>
+            </div>
+            <div class="products-grid" id="productsContainer">
+                <!-- Produtos serão carregados via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Stream Player -->
+    <div id="livePlayer" class="live-player">
+        <div class="player-header">
+            <h3 id="streamTitle">Live Streaming</h3>
+            <button id="closePlayer">&times;</button>
+        </div>
+        <div class="player-content">
+            <div class="video-container">
+                <video id="liveVideo" controls></video>
+                <div class="video-overlay">
+                    <div class="stream-info">
+                        <img id="streamerAvatar" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Streamer">
+                        <div>
+                            <h4 id="streamerName">João Silva</h4>
+                            <p id="streamerViewers">128 espectadores</p>
+                        </div>
+                    </div>
+                    <button id="followBtn" class="btn-small">Seguir</button>
+                </div>
+            </div>
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Mensagens do chat -->
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="chatInput" placeholder="Digite sua mensagem...">
+                    <button id="sendMessageBtn"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3><i class="fas fa-crown"></i> FashionHub</h3>
+                    <p>Plataforma de e-commerce multivendedor para moda, beleza e estilo.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Categorias</h4>
+                    <ul>
+                        <li><a href="#">Roupas</a></li>
+                        <li><a href="#">Calçados</a></li>
+                        <li><a href="#">Cosméticos</a></li>
+                        <li><a href="#">Acessórios</a></li>
+                        <li><a href="#">Marcas</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Para Vendedores</h4>
+                    <ul>
+                        <li><a href="#">Cadastrar Loja</a></li>
+                        <li><a href="#">Dashboard</a></li>
+                        <li><a href="#">Fazer Live</a></li>
+                        <li><a href="#">Estatísticas</a></li>
+                        <li><a href="#">Suporte</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Pagamentos</h4>
+                    <div class="payment-methods">
+                        <div class="payment-icon" title="M-Pesa">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="payment-icon" title="e-Mola">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="payment-icon" title="e-Banking">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <div class="payment-icon" title="Cartão de Crédito">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                    </div>
+                    <h4>Contato</h4>
+                    <p><i class="fas fa-envelope"></i> suporte@fashionhub.com</p>
+                    <p><i class="fas fa-phone"></i> +244 123 456 789</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 FashionHub. Todos os direitos reservados.</p>
+                <div class="footer-links">
+                    <a href="#">Termos de Uso</a>
+                    <a href="#">Política de Privacidade</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts/app.js"></script>
+    <script src="scripts/live.js"></script>
+</body>
+</html>

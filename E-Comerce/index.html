@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xhalunga Inc. - Marketplace Moçambicano</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    
+    <!-- Currency CSS -->
+    <link rel="stylesheet" href="styles/currency.css">
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+</head>
+<body>
+    <!-- Currency Selector -->
+    <div class="currency-selector">
+        <div class="container">
+            <div class="currency-wrapper">
+                <span>Moeda:</span>
+                <div class="currency-dropdown">
+                    <button class="currency-btn" id="currencyBtn">
+                        <span class="currency-flag">🇲🇿</span>
+                        <span class="currency-code">MZN</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="currency-dropdown-content">
+                        <button class="currency-option" data-currency="MZN" data-symbol="MT" data-rate="1">
+                            <span class="currency-flag">🇲🇿</span> Metical (MZN)
+                        </button>
+                        <button class="currency-option" data-currency="USD" data-symbol="$" data-rate="64.5">
+                            <span class="currency-flag">🇺🇸</span> Dólar Americano (USD)
+                        </button>
+                        <button class="currency-option" data-currency="ZAR" data-symbol="R" data-rate="3.4">
+                            <span class="currency-flag">🇿🇦</span> Rand Sul-Africano (ZAR)
+                        </button>
+                        <button class="currency-option" data-currency="EUR" data-symbol="€" data-rate="70.2">
+                            <span class="currency-flag">🇪🇺</span> Euro (EUR)
+                        </button>
+                    </div>
+                </div>
+                <div class="exchange-rate">
+                    <span id="currentRate">1 USD ≈ 64.5 MZN</span>
+                    <small>Taxas atualizadas automaticamente</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <!-- Logo -->
+            <div class="logo">
+                <a href="index.html">
+                    <div class="logo-icon">
+                        <i class="fas fa-store-alt"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Xhalunga Inc.</h1>
+                        <p>Marketplace Moçambicano</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="globalSearch" placeholder="Pesquisar produtos, lojas, categorias...">
+                    <button class="search-btn" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="search-categories">
+                    <select id="searchCategory">
+                        <option value="all">Todas categorias</option>
+                        <option value="electronics">Eletrônicos</option>
+                        <option value="fashion">Moda</option>
+                        <option value="home">Casa & Jardim</option>
+                        <option value="beauty">Beleza</option>
+                        <option value="sports">Desporto</option>
+                        <option value="vehicles">Veículos</option>
+                        <option value="realestate">Imóveis</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- User Actions -->
+            <div class="user-actions">
+                <!-- Language -->
+                <div class="language-selector">
+                    <button class="lang-btn">
+                        <i class="fas fa-globe"></i>
+                        PT
+                    </button>
+                </div>
+
+                <!-- Cart -->
+                <div class="cart-wrapper">
+                    <a href="cart.html" class="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                </div>
+
+                <!-- User Menu -->
+                <div class="user-menu-wrapper">
+                    <button class="user-menu-btn" id="userMenuBtn">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Conta</span>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-info" id="userInfo">
+                            <!-- Logged out state -->
+                            <div class="guest-state">
+                                <h4>Bem-vindo!</h4>
+                                <p>Faça login para melhor experiência</p>
+                                <div class="auth-buttons">
+                                    <button class="btn-login" id="loginTrigger">Entrar</button>
+                                    <button class="btn-register" id="registerTrigger">Registrar</button>
+                                </div>
+                            </div>
+                            <!-- Logged in state (hidden by default) -->
+                            <div class="logged-state" style="display: none;">
+                                <div class="user-avatar">
+                                    <img src="https://ui-avatars.com/api/?name=User&background=4CAF50&color=fff" alt="User">
+                                </div>
+                                <div class="user-details">
+                                    <h4 id="userName">John Doe</h4>
+                                    <p id="userEmail">user@email.com</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="user-links">
+                            <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                            <a href="orders.html"><i class="fas fa-shopping-bag"></i> Meus Pedidos</a>
+                            <a href="messages.html"><i class="fas fa-comments"></i> Mensagens</a>
+                            <a href="wishlist.html"><i class="fas fa-heart"></i> Favoritos</a>
+                            <a href="settings.html"><i class="fas fa-cog"></i> Configurações</a>
+                            <a href="vendor/dashboard.html"><i class="fas fa-store"></i> Minha Loja</a>
+                            <div class="divider"></div>
+                            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Sair</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sell Button -->
+                <a href="vendor/register.html" class="btn-sell">
+                    <i class="fas fa-plus-circle"></i>
+                    Vender
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active"><i class="fas fa-home"></i> Início</a></li>
+                <li class="dropdown">
+                    <a href="#"><i class="fas fa-th-large"></i> Categorias <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content mega-menu">
+                        <div class="mega-menu-column">
+                            <h4>Moda & Beleza</h4>
+                            <a href="category.html?cat=fashion-women">Roupas Femininas</a>
+                            <a href="category.html?cat=fashion-men">Roupas Masculinas</a>
+                            <a href="category.html?cat=shoes">Calçados</a>
+                            <a href="category.html?cat=bags">Bolsas & Acessórios</a>
+                            <a href="category.html?cat=beauty">Cosméticos</a>
+                            <a href="category.html?cat=jewelry">Joias</a>
+                        </div>
+                        <div class="mega-menu-column">
+                            <h4>Eletrônicos</h4>
+                            <a href="category.html?cat=phones">Telemóveis</a>
+                            <a href="category.html?cat=computers">Computadores</a>
+                            <a href="category.html?cat=tv">TV & Áudio</a>
+                            <a href="category.html?cat=home-appliances">Eletrodomésticos</a>
+                            <a href="category.html?cat=gaming">Videojogos</a>
+                            <a href="category.html?cat=cameras">Câmeras</a>
+                        </div>
+                        <div class="mega-menu-column">
+                            <h4>Casa & Jardim</h4>
+                            <a href="category.html?cat=furniture">Móveis</a>
+                            <a href="category.html?cat=decor">Decoração</a>
+                            <a href="category.html?cat=kitchen">Cozinha</a>
+                            <a href="category.html?cat=garden">Jardim</a>
+                            <a href="category.html?cat=tools">Ferramentas</a>
+                            <a href="category.html?cat=lighting">Iluminação</a>
+                        </div>
+                        <div class="mega-menu-column">
+                            <h4>Automóveis</h4>
+                            <a href="category.html?cat=cars">Carros</a>
+                            <a href="category.html?cat=motorbikes">Motociclos</a>
+                            <a href="category.html?cat=parts">Peças</a>
+                            <a href="category.html?cat=accessories">Acessórios</a>
+                            <a href="category.html?cat=services">Serviços</a>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="stores.html"><i class="fas fa-store"></i> Lojas</a></li>
+                <li><a href="deals.html"><i class="fas fa-bolt"></i> Ofertas</a></li>
+                <li><a href="new-arrivals.html"><i class="fas fa-star"></i> Novidades</a></li>
+                <li><a href="top-sellers.html"><i class="fas fa-crown"></i> Mais Vendidos</a></li>
+                <li><a href="wholesale.html"><i class="fas fa-boxes"></i> Atacado</a></li>
+                <li><a href="services.html"><i class="fas fa-tools"></i> Serviços</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-header">
+            <div class="mobile-logo">
+                <i class="fas fa-store-alt"></i>
+                <span>Xhalunga Inc.</span>
+            </div>
+            <button class="close-mobile-nav" id="closeMobileNav">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-nav-content">
+            <!-- Mobile menu content -->
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Slider -->
+        <section class="hero-slider">
+            <div class="swiper heroSwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide hero-slide">
+                        <div class="slide-content">
+                            <h2>Grande Venda de Verão</h2>
+                            <p>Até 70% de desconto em moda e eletrônicos</p>
+                            <a href="deals.html" class="btn-primary">Comprar Agora</a>
+                        </div>
+                        <div class="slide-image">
+                            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8" alt="Sale">
+                        </div>
+                    </div>
+                    <div class="swiper-slide hero-slide">
+                        <div class="slide-content">
+                            <h2>Venda Atacado</h2>
+                            <p>Preços de fábrica para revendedores</p>
+                            <a href="wholesale.html" class="btn-primary">Ver Ofertas</a>
+                        </div>
+                        <div class="slide-image">
+                            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d" alt="Wholesale">
+                        </div>
+                    </div>
+                    <div class="swiper-slide hero-slide">
+                        <div class="slide-content">
+                            <h2>Lojas Verificadas</h2>
+                            <p>Compre com segurança de vendedores confiáveis</p>
+                            <a href="stores.html" class="btn-primary">Explorar Lojas</a>
+                        </div>
+                        <div class="slide-image">
+                            <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da" alt="Stores">
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="features-section">
+            <div class="container">
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Compra Segura</h3>
+                        <p>Proteção do comprador e pagamento seguro</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-truck-fast"></i>
+                        </div>
+                        <h3>Entrega Rápida</h3>
+                        <p>Entrega em todo Moçambique</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <h3>Devolução Fácil</h3>
+                        <p>15 dias para devolução</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3>Suporte 24/7</h3>
+                        <p>Atendimento em Português</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="categories-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Categorias Populares</h2>
+                    <a href="categories.html" class="view-all">Ver todas</a>
+                </div>
+                <div class="categories-grid">
+                    <!-- Categories will be loaded via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Flash Deals -->
+        <section class="flash-deals">
+            <div class="container">
+                <div class="section-header">
+                    <div class="deal-header">
+                        <h2><i class="fas fa-bolt"></i> Ofertas Relâmpago</h2>
+                        <div class="countdown" id="flashCountdown">
+                            <div class="countdown-item">
+                                <span class="countdown-value hours">12</span>
+                                <span class="countdown-label">Horas</span>
+                            </div>
+                            <div class="countdown-item">
+                                <span class="countdown-value minutes">45</span>
+                                <span class="countdown-label">Minutos</span>
+                            </div>
+                            <div class="countdown-item">
+                                <span class="countdown-value seconds">30</span>
+                                <span class="countdown-label">Segundos</span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="deals.html" class="view-all">Ver todas</a>
+                </div>
+                <div class="deals-grid">
+                    <!-- Flash deals will be loaded via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="featured-products">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Produtos em Destaque</h2>
+                    <div class="product-tabs">
+                        <button class="tab-btn active" data-category="all">Todos</button>
+                        <button class="tab-btn" data-category="electronics">Eletrônicos</button>
+                        <button class="tab-btn" data-category="fashion">Moda</button>
+                        <button class="tab-btn" data-category="home">Casa</button>
+                    </div>
+                </div>
+                <div class="products-grid">
+                    <!-- Products will be loaded via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Top Stores -->
+        <section class="top-stores">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Lojas em Destaque</h2>
+                    <a href="stores.html" class="view-all">Ver todas as lojas</a>
+                </div>
+                <div class="stores-grid">
+                    <!-- Stores will be loaded via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="how-it-works">
+            <div class="container">
+                <h2>Como Funciona</h2>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <div class="step-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3>Encontre Produtos</h3>
+                        <p>Busque entre milhares de produtos de lojas verificadas</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <div class="step-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h3>Adicione ao Carrinho</h3>
+                        <p>Escolha a quantidade e adicione ao carrinho</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <div class="step-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <h3>Pague com Segurança</h3>
+                        <p>Use múltiplos métodos de pagamento disponíveis</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <div class="step-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <h3>Receba em Casa</h3>
+                        <p>Acompanhe a entrega e receba seus produtos</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Become Seller -->
+        <section class="become-seller">
+            <div class="container">
+                <div class="seller-content">
+                    <div class="seller-text">
+                        <h2>Comece a Vender Hoje</h2>
+                        <p>Junte-se a milhares de vendedores em nossa plataforma. Crie sua loja online em minutos e alcance clientes em todo Moçambique.</p>
+                        <ul class="seller-benefits">
+                            <li><i class="fas fa-check-circle"></i> Sem custo de inscrição</li>
+                            <li><i class="fas fa-check-circle"></i> Ferramentas de gestão completas</li>
+                            <li><i class="fas fa-check-circle"></i> Suporte dedicado</li>
+                            <li><i class="fas fa-check-circle"></i> Pagamentos seguros</li>
+                        </ul>
+                        <a href="vendor/register.html" class="btn-seller">
+                            <i class="fas fa-store"></i>
+                            Abrir Minha Loja
+                        </a>
+                    </div>
+                    <div class="seller-image">
+                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d" alt="Seller">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Company Info -->
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-store-alt"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h3>Xhalunga Inc.</h3>
+                            <p>Marketplace Moçambicano</p>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        Plataforma líder de comércio eletrônico em Moçambique, conectando compradores e vendedores em todo o país.
+                    </p>
+                    <div class="developer-info">
+                        <h4>Desenvolvido por:</h4>
+                        <p><strong>Gimo Dombo</strong></p>
+                        <div class="developer-contacts">
+                            <a href="mailto:dombo1gimo@gmail.com"><i class="fas fa-envelope"></i> dombo1gimo@gmail.com</a>
+                            <a href="https://wa.me/258848860487"><i class="fab fa-whatsapp"></i> +258 84 886 0487</a>
+                        </div>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-col">
+                    <h4>Links Rápidos</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">Sobre Nós</a></li>
+                        <li><a href="contact.html">Contato</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="careers.html">Carreiras</a></li>
+                    </ul>
+                </div>
+
+                <!-- Customer Service -->
+                <div class="footer-col">
+                    <h4>Serviço ao Cliente</h4>
+                    <ul class="footer-links">
+                        <li><a href="help.html">Central de Ajuda</a></li>
+                        <li><a href="shipping.html">Política de Envio</a></li>
+                        <li><a href="returns.html">Devoluções</a></li>
+                        <li><a href="privacy.html">Privacidade</a></li>
+                        <li><a href="terms.html">Termos de Uso</a></li>
+                    </ul>
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="footer-col">
+                    <h4>Pagamentos Aceitos</h4>
+                    <div class="payment-methods">
+                        <div class="payment-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span>M-Pesa</span>
+                        </div>
+                        <div class="payment-icon">
+                            <i class="fas fa-university"></i>
+                            <span>e-Mola</span>
+                        </div>
+                        <div class="payment-icon">
+                            <i class="fab fa-cc-visa"></i>
+                            <span>Visa</span>
+                        </div>
+                        <div class="payment-icon">
+                            <i class="fab fa-cc-mastercard"></i>
+                            <span>Mastercard</span>
+                        </div>
+                        <div class="payment-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>Dinheiro</span>
+                        </div>
+                    </div>
+
+                    <div class="newsletter">
+                        <h4>Newsletter</h4>
+                        <p>Receba as melhores ofertas primeiro</p>
+                        <form id="newsletterForm">
+                            <input type="email" placeholder="Seu email" required>
+                            <button type="submit">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <div class="copyright">
+                        <p>&copy; 2024 Xhalunga Inc. Todos os direitos reservados.</p>
+                        <p>Desenvolvido por Gimo Dombo | dombo1gimo@gmail.com | +258 84 886 0487</p>
+                    </div>
+                    <div class="footer-badges">
+                        <span class="badge secure">
+                            <i class="fas fa-lock"></i>
+                            Site Seguro
+                        </span>
+                        <span class="badge ssl">
+                            <i class="fas fa-shield-alt"></i>
+                            SSL
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Auth Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content auth-modal">
+            <button class="close-modal">&times;</button>
+            <!-- Auth content will be loaded via JS -->
+        </div>
+    </div>
+
+    <!-- Quick Cart -->
+    <div class="quick-cart" id="quickCart">
+        <!-- Cart content will be loaded via JS -->
+    </div>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="scripts/currency.js"></script>
+    <script src="scripts/main.js"></script>
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/cart.js"></script>
+    <script src="scripts/products.js"></script>
+    
+    <script>
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize Swiper
+            const swiper = new Swiper('.heroSwiper', {
+                loop: true,
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
+                autoplay: {
+                    delay: 5000,
+                },
+            });
+
+            // Initialize currency converter
+            CurrencyConverter.init();
+
+            // Load initial data
+            loadCategories();
+            loadFeaturedProducts();
+            loadFlashDeals();
+            loadTopStores();
+
+            // Start countdown
+            startFlashCountdown();
+
+            // Check authentication status
+            checkAuthStatus();
+        });
+    </script>
+</body>
+</html>

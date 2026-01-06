@@ -1,0 +1,435 @@
+/* Currency System Styles */
+.currency-selector {
+    background: linear-gradient(135deg, var(--primary-dark), #1a5c1f);
+    color: white;
+    padding: 10px 0;
+    font-size: 0.9rem;
+    position: relative;
+    z-index: 1001;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.currency-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.currency-dropdown {
+    position: relative;
+}
+
+.currency-btn {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    min-width: 120px;
+    justify-content: space-between;
+    backdrop-filter: blur(10px);
+}
+
+.currency-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.currency-flag {
+    font-size: 1.2rem;
+    display: inline-block;
+    width: 24px;
+    text-align: center;
+}
+
+.currency-code {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.currency-dropdown-content {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    background: white;
+    color: var(--text-color);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    min-width: 220px;
+    display: none;
+    z-index: 1002;
+    overflow: hidden;
+    animation: dropdownFade 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+
+.currency-dropdown.open .currency-dropdown-content {
+    display: block;
+}
+
+@keyframes dropdownFade {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.currency-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    width: 100%;
+    border: none;
+    background: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.currency-option:last-child {
+    border-bottom: none;
+}
+
+.currency-option:hover {
+    background: var(--bg-light);
+    padding-left: 25px;
+}
+
+.currency-option.active {
+    background: linear-gradient(135deg, rgba(46, 125, 50, 0.1), rgba(76, 175, 80, 0.05));
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.currency-option.active:after {
+    content: '✓';
+    margin-left: auto;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.exchange-rate {
+    text-align: right;
+    font-size: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.exchange-rate span {
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.exchange-rate small {
+    opacity: 0.8;
+    font-size: 0.8rem;
+}
+
+/* Currency in Product Cards */
+.product-price-container {
+    margin: 15px 0;
+    padding: 10px;
+    background: rgba(76, 175, 80, 0.05);
+    border-radius: 8px;
+    border-left: 3px solid var(--primary-color);
+}
+
+.current-price {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 5px;
+}
+
+.current-price .currency-symbol {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.original-price {
+    font-size: 1rem;
+    color: var(--text-lighter);
+    text-decoration: line-through;
+    margin-right: 10px;
+}
+
+.price-in-mzn {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    background: rgba(0, 0, 0, 0.05);
+    padding: 3px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-top: 5px;
+}
+
+.conversion-note {
+    font-size: 0.75rem;
+    color: var(--text-lighter);
+    margin-top: 5px;
+    font-style: italic;
+}
+
+/* Currency Converter Widget */
+.currency-converter-widget {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin: 20px 0;
+    border: 1px solid var(--border-color);
+}
+
+.currency-converter-widget h4 {
+    margin-bottom: 15px;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.currency-converter-widget h4 i {
+    color: var(--primary-color);
+}
+
+.converter-inputs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.converter-input {
+    flex: 1;
+    position: relative;
+}
+
+.converter-input input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.converter-input input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+    outline: none;
+}
+
+.converter-input .currency-label {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.converter-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+    font-size: 1.2rem;
+}
+
+.converter-result {
+    text-align: center;
+    padding: 15px;
+    background: linear-gradient(135deg, var(--bg-light), white);
+    border-radius: 8px;
+    border: 1px dashed var(--border-color);
+}
+
+.converter-result .rate {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.converter-result .update-time {
+    font-size: 0.8rem;
+    color: var(--text-lighter);
+}
+
+/* Cart Currency Summary */
+.cart-currency-summary {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+    box-shadow: var(--shadow);
+}
+
+.currency-summary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.currency-summary-header h4 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.currency-toggle {
+    background: none;
+    border: 1px solid var(--border-color);
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.currency-toggle:hover {
+    background: var(--bg-light);
+    border-color: var(--primary-color);
+}
+
+.summary-amounts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.summary-row.total {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    border-top: 2px solid var(--border-color);
+    padding-top: 15px;
+    margin-top: 5px;
+}
+
+.summary-row .amount {
+    font-weight: 600;
+}
+
+/* Checkout Currency */
+.checkout-currency-notice {
+    background: linear-gradient(135deg, rgba(255, 193, 7, 0.1), rgba(255, 152, 0, 0.05));
+    border: 1px solid rgba(255, 152, 0, 0.3);
+    border-radius: 10px;
+    padding: 15px;
+    margin: 20px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.checkout-currency-notice i {
+    color: var(--secondary-color);
+    font-size: 1.5rem;
+    margin-top: 2px;
+}
+
+.checkout-currency-notice p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--text-color);
+}
+
+.checkout-currency-notice strong {
+    color: var(--secondary-color);
+}
+
+/* Currency Loading Animation */
+.currency-loading {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.currency-loading:before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--border-color);
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: currencySpin 0.8s linear infinite;
+}
+
+@keyframes currencySpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive Currency */
+@media (max-width: 768px) {
+    .currency-wrapper {
+        justify-content: center;
+        gap: 15px;
+    }
+    
+    .currency-btn {
+        min-width: 100px;
+        padding: 6px 12px;
+        font-size: 0.85rem;
+    }
+    
+    .currency-dropdown-content {
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        min-width: auto;
+        border-radius: 20px 20px 0 0;
+        max-height: 60vh;
+        overflow-y: auto;
+    }
+    
+    .exchange-rate {
+        text-align: center;
+        width: 100%;
+    }
+    
+    .converter-inputs {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,293 @@
+/* Estilos para o componente de mesas */
+.tables-card {
+    position: relative;
+}
+
+.header-badges {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.tables-controls {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    gap: 1rem;
+}
+
+.search-box {
+    position: relative;
+    flex: 1;
+    max-width: 300px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 0.5rem 1rem 0.5rem 2rem;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+}
+
+.search-box i {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gray-color);
+}
+
+.tables-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.table-item {
+    background-color: white;
+    border-radius: var(--card-radius);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease;
+    border-top: 3px solid transparent;
+}
+
+body.dark-mode .table-item {
+    background-color: #2d2d2d;
+}
+
+.table-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.table-number {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+body.dark-mode .table-number {
+    color: #f0f0f0;
+}
+
+.table-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex: 1;
+}
+
+.table-status {
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+.table-time, .table-client, .table-capacity {
+    font-size: 0.85rem;
+    color: var(--gray-color);
+}
+
+.table-actions {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+}
+
+/* Status das mesas */
+.status-ocupada {
+    border-top-color: var(--danger-color);
+}
+
+.status-reservada {
+    border-top-color: var(--warning-color);
+}
+
+.status-livre {
+    border-top-color: var(--secondary-color);
+}
+
+/* Modal de detalhes */
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-label {
+    font-size: 0.85rem;
+    color: var(--gray-color);
+}
+
+.detail-value {
+    font-weight: 500;
+}
+
+.orders-section, .history-section {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #eee;
+}
+
+body.dark-mode .orders-section, 
+body.dark-mode .history-section {
+    border-top-color: #444;
+}
+
+.orders-list, .history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+body.dark-mode .order-item {
+    background-color: #333;
+}
+
+.order-id {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.order-status {
+    padding: 0.25rem 0.5rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    text-transform: capitalize;
+}
+
+.order-status.aberto {
+    background-color: rgba(52, 152, 219, 0.1);
+    color: var(--primary-color);
+}
+
+.order-status.preparando {
+    background-color: rgba(241, 196, 15, 0.1);
+    color: var(--warning-color);
+}
+
+.order-status.pronto {
+    background-color: rgba(46, 204, 113, 0.1);
+    color: var(--secondary-color);
+}
+
+.order-status.entregue {
+    background-color: rgba(155, 89, 182, 0.1);
+    color: #9b59b6;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed #eee;
+}
+
+body.dark-mode .history-item {
+    border-bottom-color: #444;
+}
+
+.history-action {
+    text-transform: capitalize;
+}
+
+.history-action.ocupada {
+    color: var(--danger-color);
+}
+
+.history-action.reservada {
+    color: var(--warning-color);
+}
+
+.history-action.liberada {
+    color: var(--secondary-color);
+}
+
+/* Modal de cliente */
+.search-client {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.search-results {
+    max-height: 200px;
+    overflow-y: auto;
+    margin-top: 0.5rem;
+    border: 1px solid #eee;
+    border-radius: 5px;
+    padding: 0.5rem;
+}
+
+body.dark-mode .search-results {
+    border-color: #444;
+}
+
+.client-result {
+    padding: 0.5rem;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.client-result:hover {
+    background-color: #f5f5f5;
+}
+
+body.dark-mode .client-result:hover {
+    background-color: #444;
+}
+
+.client-name {
+    font-weight: 500;
+}
+
+.client-phone {
+    font-size: 0.85rem;
+    color: var(--gray-color);
+}
+
+.no-results, .no-history {
+    text-align: center;
+    padding: 1rem;
+    color: var(--gray-color);
+    font-style: italic;
+}
+
+/* Alertas */
+.alert {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    padding: 1rem 1.5rem;
+    border-radius: 5px;
+    color: white;
+    z-index: 3000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    animation: slideIn 0.3s ease-out;
+}
+
+.alert-success {
+    background-color: var(--secondary-color);
+}
+
+.alert-error {
+    background-color: var(--danger-color);
+}   

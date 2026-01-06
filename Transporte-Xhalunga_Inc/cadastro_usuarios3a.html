@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Usuários - Xhalunga Transportes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a4b8c;
+            --secondary-color: #2d68b2;
+            --accent-color: #3a7bd5;
+            --light-color: #e6f0ff;
+            --dark-color: #0f2e56;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --gradient-primary: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            --gradient-secondary: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background: var(--gradient-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+        }
+
+        .registration-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            width: 100%;
+            max-width: 800px;
+            transition: var(--transition);
+        }
+
+        .registration-header {
+            background: var(--gradient-secondary);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .registration-header h1 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+
+        .registration-header p {
+            margin: 10px 0 0;
+            opacity: 0.9;
+        }
+
+        .registration-body {
+            padding: 25px;
+        }
+
+        .progress-bar-container {
+            margin-bottom: 25px;
+        }
+
+        .form-section {
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .form-floating {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-control {
+            border-radius: 8px;
+            padding: 16px 20px;
+            border: 2px solid #e1e5eb;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(26, 75, 140, 0.25);
+        }
+
+        .form-check-input:checked {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(26, 75, 140, 0.3);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .password-strength {
+            height: 5px;
+            margin-top: 5px;
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+
+        .password-weak {
+            background-color: var(--danger-color);
+            width: 25%;
+        }
+
+        .password-medium {
+            background-color: var(--warning-color);
+            width: 50%;
+        }
+
+        .password-strong {
+            background-color: var(--success-color);
+            width: 100%;
+        }
+
+        .password-feedback {
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+
+        .registration-links {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .registration-links a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .registration-links a:hover {
+            color: var(--dark-color);
+            text-decoration: underline;
+        }
+
+        .security-info {
+            background-color: var(--light-color);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: var(--dark-color);
+        }
+
+        .security-info i {
+            color: var(--primary-color);
+            margin-right: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .registration-container {
+                margin: 0 10px;
+            }
+            
+            .btn-group-responsive {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn-group-responsive .btn {
+                width: 100%;
+            }
+        }
+
+        /* Animações */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        .shake {
+            animation: shake 0.5s;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #6c757d;
+            z-index: 5;
+        }
+    </style>
+</head>
+<body>
+    <div class="registration-container">
+        <div class="registration-header">
+            <h1><i class="fas fa-user-plus"></i> Cadastro de Usuários</h1>
+            <p>Preencha suas informações para criar uma conta</p>
+        </div>
+
+        <div class="registration-body">
+            <div class="progress-bar-container">
+                <div class="progress" style="height: 10px; border-radius: 5px;">
+                    <div class="progress-bar" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+                <div class="d-flex justify-content-between mt-2">
+                    <small>Informações Pessoais</small>
+                    <small>Localização</small>
+                    <small>Credenciais</small>
+                    <small>Confirmação</small>
+                </div>
+            </div>
+
+            <form id="form-cadastro-usuario" method="POST" action="cadastro_utilizadores.php">
+                <!-- Seção 1: Informações Pessoais -->
+                <div class="form-section active" id="section-1">
+                    <h3 class="mb-4"><i class="fas fa-user me-2"></i>Informações Pessoais</h3>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <select class="form-select" id="tipo_usuario" name="tipo_usuario" required>
+                                    <option value="">Selecione o tipo de usuário</option>
+                                    <option value="passageiro">Passageiro</option>
+                                    <option value="proprietario">Proprietário</option>
+                                    <option value="motorista">Motorista</option>
+                                    <option value="cobrador">Cobrador</option>
+                                    <option value="admin">Administrador</option>
+                                </select>
+                                <label for="tipo_usuario"><i class="fas fa-users me-2"></i>Tipo de Usuário</label>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="nome" name="nome" placeholder="Nome completo" required>
+                                <label for="nome"><i class="fas fa-signature me-2"></i>Nome Completo</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="nome_utilizador" name="nome_utilizador" placeholder="Nome de usuário" required>
+                                <label for="nome_utilizador"><i class="fas fa-at me-2"></i>Nome de Usuário</label>
+                            </div>
+                            <div class="form-text">Exemplo: joao123</div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="email" class="form-control" id="email" name="email" placeholder="E-mail" required>
+                                <label for="email"><i class="fas fa-envelope me-2"></i>E-mail</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-3">
+                        <div class="col-md-4">
+                            <div class="form-floating">
+                                <input type="date" class="form-control" id="data_nascimento" name="data_nascimento" required>
+                                <label for="data_nascimento"><i class="fas fa-birthday-cake me-2"></i>Data de Nascimento</label>
+                            </div>
+                            <div class="mt-2">Idade: <span id="idade" class="fw-bold">0</span> anos</div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="form-floating">
+                                <select class="form-select" id="genero" name="genero" required>
+                                    <option value="">Selecione o gênero</option>
+                                    <option value="Masculino">Masculino</option>
+                                    <option value="Femenino">Feminino</option>
+                                    <option value="Outros">Outros</option>
+                                </select>
+                                <label for="genero"><i class="fas fa-venus-mars me-2"></i>Gênero</label>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="form-floating">
+                                <select class="form-select" id="pais" name="pais" required>
+                                    <option value="">Selecione um país</option>
+                                    <option value="Mocambique">Moçambique</option>
+                                    <option value="Africa do Sul">África do Sul</option>
+                                    <option value="Outro">Outro</option>
+                                </select>
+                                <label for="pais"><i class="fas fa-globe-africa me-2"></i>País</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-end mt-4">
+                        <button type="button" class="btn btn-primary next-section" data-section="2">
+                            Próximo <i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Seção 2: Localização -->
+                <div class="form-section" id="section-2">
+                    <h3 class="mb-4"><i class="fas fa-map-marker-alt me-2"></i>Localização</h3>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <select class="form-select" id="provincia" name="provincia" required>
+                                    <option value="">Selecione uma província</option>
+                                </select>
+                                <label for="provincia"><i class="fas fa-map me-2"></i>Província</label>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <select class="form-select" id="cidade" name="cidade" required>
+                                    <option value="">Selecione uma cidade</option>
+                                </select>
+                                <label for="cidade"><i class="fas fa-city me-2"></i>Cidade</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <select class="form-select" id="distrito_municipal" name="distrito_municipal" required>
+                                    <option value="">Selecione um distrito municipal</option>
+                                </select>
+                                <label for="distrito_municipal"><i class="fas fa-map-marked me-2"></i>Distrito Municipal</label>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <select class="form-select" id="posto_administrativo" name="posto_administrativo">
+                                    <option value="">Selecione um posto administrativo</option>
+                                </select>
+                                <label for="posto_administrativo"><i class="fas fa-building me-2"></i>Posto Administrativo</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <select class="form-select" id="bairro" name="bairro" required>
+                                    <option value="">Selecione um bairro</option>
+                                </select>
+                                <label for="bairro"><i class="fas fa-home me-2"></i>Bairro</label>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6" id="tipo_carta_container" style="display: none;">
+                            <div class="form-floating">
+                                <select class="form-select" id="tipo_carta" name="tipo_carta">
+                                    <option value="">Selecione o tipo de carta</option>
+                                    <option value="Profissional">Profissional</option>
+                                    <option value="Publico">Público</option>
+                                    <option value="Ligeiro-Pesado">Ligeiro-Pesado</option>
+                                    <option value="Ligeiro">Ligeiro</option>
+                                    <option value="Cargas-Perigosas">Cargas Perigosas</option>
+                                </select>
+                                <label for="tipo_carta"><i class="fas fa-id-card me-2"></i>Tipo de Carta de Condução</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between mt-4">
+                        <button type="button" class="btn btn-secondary prev-section" data-section="1">
+                            <i class="fas fa-arrow-left me-2"></i> Anterior
+                        </button>
+                        <button type="button" class="btn btn-primary next-section" data-section="3">
+                            Próximo <i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Seção 3: Credenciais -->
+                <div class="form-section" id="section-3">
+                    <h3 class="mb-4"><i class="fas fa-lock me-2"></i>Credenciais de Acesso</h3>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-floating position-relative">
+                                <input type="password" class="form-control" id="senha" name="senha" placeholder="Senha" required>
+                                <label for="senha"><i class="fas fa-key me-2"></i>Senha</label>
+                                <span class="password-toggle" onclick="togglePassword('senha')">
+                                    <i class="fas fa-eye"></i>
+                                </span>
+                            </div>
+                            <div class="password-strength mt-2" id="password-strength"></div>
+                            <div class="password-feedback" id="password-feedback"></div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="form-floating position-relative">
+                                <input type="password" class="form-control" id="confirmar_senha" name="confirmar_senha" placeholder="Confirmar Senha" required>
+                                <label for="confirmar_senha"><i class="fas fa-key me-2"></i>Confirmar Senha</label>
+                                <span class="password-toggle" onclick="togglePassword('confirmar_senha')">
+                                    <i class="fas fa-eye"></i>
+                                </span>
+                            </div>
+                            <div class="form-text" id="password-match"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-check mt-3">
+                        <input class="form-check-input" type="checkbox" id="termos_uso" name="termos_uso" required>
+                        <label class="form-check-label" for="termos_uso">
+                            Concordo com os <a href="#" data-bs-toggle="modal" data-bs-target="#termosModal">Termos de Uso</a> e <a href="#" data-bs-toggle="modal" data-bs-target="#privacidadeModal">Política de Privacidade</a>
+                        </label>
+                    </div>
+                    
+                    <div class="form-check mt-2">
+                        <input class="form-check-input" type="checkbox" id="newsletter" name="newsletter">
+                        <label class="form-check-label" for="newsletter">
+                            Desejo receber novidades e atualizações por e-mail
+                        </label>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between mt-4">
+                        <button type="button" class="btn btn-secondary prev-section" data-section="2">
+                            <i class="fas fa-arrow-left me-2"></i> Anterior
+                        </button>
+                        <button type="button" class="btn btn-primary next-section" data-section="4">
+                            Próximo <i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Seção 4: Confirmação -->
+                <div class="form-section" id="section-4">
+                    <h3 class="mb-4"><i class="fas fa-check-circle me-2"></i>Confirmação</h3>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i> Revise suas informações antes de finalizar o cadastro.
+                    </div>
+                    
+                    <div class="card mb-4">
+                        <div class="card-header bg-light">
+                            <h5 class="mb-0">Resumo do Cadastro</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p><strong>Tipo de Usuário:</strong> <span id="review-tipo"></span></p>
+                                    <p><strong>Nome:</strong> <span id="review-nome"></span></p>
+                                    <p><strong>Nome de Usuário:</strong> <span id="review-username"></span></p>
+                                    <p><strong>E-mail:</strong> <span id="review-email"></span></p>
+                                    <p><strong>Data de Nascimento:</strong> <span id="review-data"></span></p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p><strong>Gênero:</strong> <span id="review-genero"></span></p>
+                                    <p><strong>País:</strong> <span id="review-pais"></span></p>
+                                    <p><strong>Província:</strong> <span id="review-provincia"></span></p>
+                                    <p><strong>Cidade:</strong> <span id="review-cidade"></span></p>
+                                    <p><strong>Bairro:</strong> <span id="review-bairro"></span></p>
+                                </div>
+                            </div>
+                            <div id="review-carta" style="display: none;">
+                                <p><strong>Tipo de Carta:</strong> <span id="review-tipo-carta"></span></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between mt-4">
+                        <button type="button" class="btn btn-secondary prev-section" data-section="3">
+                            <i class="fas fa-arrow-left me-2"></i> Anterior
+                        </button>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-check me-2"></i> Finalizar Cadastro
+                        </button>
+                    </div>
+                </div>
+            </form>
+            
+            <div class="registration-links">
+                <p>Já tem uma conta? <a href="login.php">Faça login aqui</a></p>
+            </div>
+            
+            <div class="security-info">
+                <div><i class="fas fa-shield-alt"></i> Seus dados estão protegidos por criptografia</div>
+                <div><i class="fas fa-lock"></i> Não compartilhamos suas informações com terceiros</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Termos de Uso -->
+    <div class="modal fade" id="termosModal" tabindex="-1" aria-labelledby="termosModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="termosModalLabel">Termos de Uso</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Conteúdo dos termos de uso aqui...</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Política de Privacidade -->
+    <div class="modal fade" id="privacidadeModal" tabindex="-1" aria-labelledby="privacidadeModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="privacidadeModalLabel">Política de Privacidade</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Conteúdo da política de privacidade aqui...</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Dados de localização (em uma aplicação real, viriam de uma API)
+        const locationData = {
+            "Mocambique": {
+                "provincias": {
+                    "Maputo": {
+                        "cidades": ["Maputo", "Matola", "Marracuene"],
+                        "distritos": ["KaMavota", "KaMubukwana", "KaMpfumo", "KaNyaka"],
+                        "postos": ["Posto 1", "Posto 2", "Posto 3"],
+                        "bairros": ["Alto Maé", "Central", "Coop", "Malhangalene"]
+                    },
+                    "Gaza": {
+                        "cidades": ["Xai-Xai", "Chokwe", "Macia"],
+                        "distritos": ["Chibuto", "Chicualacuala", "Chigubo"],
+                        "postos": ["Posto A", "Posto B", "Posto C"],
+                        "bairros": ["Bairro 1", "Bairro 2", "Bairro 3"]
+                    }
+                }
+            },
+            "Africa do Sul": {
+                "provincias": {
+                    "Gauteng": {
+                        "cidades": ["Joanesburgo", "Pretória"],
+                        "distritos": ["Distrito 1", "Distrito 2"],
+                        "postos": ["Posto X", "Posto Y"],
+                        "bairros": ["Bairro A", "Bairro B"]
+                    }
+                }
+            }
+        };
+
+        // Elementos do DOM
+        const progressBar = document.querySelector('.progress-bar');
+        const formSections = document.querySelectorAll('.form-section');
+        const nextButtons = document.querySelectorAll('.next-section');
+        const prevButtons = document.querySelectorAll('.prev-section');
+        const tipoUsuario = document.getElementById('tipo_usuario');
+        const tipoCartaContainer = document.getElementById('tipo_carta_container');
+        const dataNascimento = document.getElementById('data_nascimento');
+        const idadeSpan = document.getElementById('idade');
+        const paisSelect = document.getElementById('pais');
+        const provinciaSelect = document.getElementById('provincia');
+        const cidadeSelect = document.getElementById('cidade');
+        const distritoSelect = document.getElementById('distrito_municipal');
+        const postoSelect = document.getElementById('posto_administrativo');
+        const bairroSelect = document.getElementById('bairro');
+        const senhaInput = document.getElementById('senha');
+        const confirmarSenhaInput = document.getElementById('confirmar_senha');
+        const passwordStrength = document.getElementById('password-strength');
+        const passwordFeedback = document.getElementById('password-feedback');
+        const passwordMatch = document.getElementById('password-match');
+        const form = document.getElementById('form-cadastro-usuario');
+
+        // Configuração inicial
+        let currentSection = 1;
+        updateProgressBar();
+
+        // Event Listeners
+        nextButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                if (validateSection(currentSection)) {
+                    goToSection(parseInt(button.dataset.section));
+                }
+            });
+        });
+
+        prevButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                goToSection(parseInt(button.dataset.section));
+            });
+        });
+
+        tipoUsuario.addEventListener('change', () => {
+            // Mostrar campo de tipo de carta apenas para motoristas
+            if (tipoUsuario.value === 'motorista') {
+                tipoCartaContainer.style.display = 'block';
+            } else {
+                tipoCartaContainer.style.display = 'none';
+            }
+        });
+
+        dataNascimento.addEventListener('change', calculateAge);
+        
+        paisSelect.addEventListener('change', updateProvinces);
+        provinciaSelect.addEventListener('change', updateCities);
+        cidadeSelect.addEventListener('change', updateDistricts);
+        distritoSelect.addEventListener('change', updatePosts);
+        postoSelect.addEventListener('change', updateNeighborhoods);
+        
+        senhaInput.addEventListener('input', checkPasswordStrength);
+        confirmarSenhaInput.addEventListener('input', checkPasswordMatch);
+        
+        form.addEventListener('submit', function(e) {
+            if (!validateForm()) {
+                e.preventDefault();
+                alert('Por favor, corrija os erros no formulário antes de enviar.');
+            }
+        });
+
+        // Funções
+        function goToSection(sectionNumber) {
+            document.querySelector(`#section-${currentSection}`).classList.remove('active');
+            document.querySelector(`#section-${sectionNumber}`).classList.add('active');
+            currentSection = sectionNumber;
+            updateProgressBar();
+            
+            // Se for a última seção, preencher o resumo
+            if (sectionNumber === 4) {
+                fillReviewSection();
+            }
+        }
+
+        function updateProgressBar() {
+            const progress = ((currentSection - 1) / 3) * 100;
+            progressBar.style.width = `${progress}%`;
+            progressBar.setAttribute('aria-valuenow', progress);
+        }
+
+        function calculateAge() {
+            const birthDate = new Date(dataNascimento.value);
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+            
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            
+            idadeSpan.textContent = age;
+        }
+
+        function updateProvinces() {
+            const pais = paisSelect.value;
+            provinciaSelect.innerHTML = '<option value="">Selecione uma província</option>';
+            cidadeSelect.innerHTML = '<option value="">Selecione uma cidade</option>';
+            distritoSelect.innerHTML = '<option value="">Selecione um distrito municipal</option>';
+            postoSelect.innerHTML = '<option value="">Selecione um posto administrativo</option>';
+            bairroSelect.innerHTML = '<option value="">Selecione um bairro</option>';
+            
+            if (pais && locationData[pais]) {
+                for (const provincia in locationData[pais].provincias) {
+                    const option = document.createElement('option');
+                    option.value = provincia;
+                    option.textContent = provincia;
+                    provinciaSelect.appendChild(option);
+                }
+            }
+        }
+
+        function updateCities() {
+            const pais = paisSelect.value;
+            const provincia = provinciaSelect.value;
+            cidadeSelect.innerHTML = '<option value="">Selecione uma cidade</option>';
+            distritoSelect.innerHTML = '<option value="">Selecione um distrito municipal</option>';
+            postoSelect.innerHTML = '<option value="">Selecione um posto administrativo</option>';
+            bairroSelect.innerHTML = '<option value="">Selecione um bairro</option>';
+            
+            if (pais && provincia && locationData[pais].provincias[provincia]) {
+                locationData[pais].provincias[provincia].cidades.forEach(cidade => {
+                    const option = document.createElement('option');
+                    option.value = cidade;
+                    option.textContent = cidade;
+                    cidadeSelect.appendChild(option);
+                });
+            }
+        }
+
+        function updateDistricts() {
+            const pais = paisSelect.value;
+            const provincia = provinciaSelect.value;
+            const cidade = cidadeSelect.value;
+            distritoSelect.innerHTML = '<option value="">Selecione um distrito municipal</option>';
+            postoSelect.innerHTML = '<option value="">Selecione um posto administrativo</option>';
+            bairroSelect.innerHTML = '<option value="">Selecione um bairro</option>';
+            
+            if (pais && provincia && cidade && locationData[pais].provincias[provincia]) {
+                locationData[pais].provincias[provincia].distritos.forEach(distrito => {
+                    const option = document.createElement('option');
+                    option.value = distrito;
+                    option.textContent = distrito;
+                    distritoSelect.appendChild(option);
+                });
+            }
+        }
+
+        function updatePosts() {
+            const pais = paisSelect.value;
+            const provincia = provinciaSelect.value;
+            const distrito = distritoSelect.value;
+            postoSelect.innerHTML = '<option value="">Selecione um posto administrativo</option>';
+            bairroSelect.innerHTML = '<option value="">Selecione um bairro</option>';
+            
+            if (pais && provincia && distrito && locationData[pais].provincias[provincia]) {
+                locationData[pais].provincias[provincia].postos.forEach(posto => {
+                    const option = document.createElement('option');
+                    option.value = posto;
+                    option.textContent = posto;
+                    postoSelect.appendChild(option);
+                });
+            }
+        }
+
+        function updateNeighborhoods() {
+            const pais = paisSelect.value;
+            const provincia = provinciaSelect.value;
+            const posto = postoSelect.value;
+            bairroSelect.innerHTML = '<option value="">Selecione um bairro</option>';
+            
+            if (pais && provincia && posto && locationData[pais].provincias[provincia]) {
+                locationData[pais].provincias[provincia].bairros.forEach(bairro => {
+                    const option = document.createElement('option');
+                    option.value = bairro;
+                    option.textContent = bairro;
+                    bairroSelect.appendChild(option);
+                });
+            }
+        }
+
+        function checkPasswordStrength() {
+            const password = senhaInput.value;
+            let strength = 0;
+            let feedback = '';
+            
+            // Verificar comprimento
+            if (password.length >= 8) strength += 20;
+            
+            // Verificar letras maiúsculas e minúsculas
+            if (password.match(/([a-z].*[A-Z])|([A-Z].*[a-z])/)) strength += 20;
+            
+            // Verificar números
+            if (password.match(/([0-9])/)) strength += 20;
+            
+            // Verificar caracteres especiais
+            if (password.match(/([!,@,#,$,%,^,&,*,?,_,~])/)) strength += 20;
+            
+            // Verificar sequências comuns
+            if (!password.match(/(password|123456|qwerty)/i)) strength += 20;
+            
+            // Atualizar a barra de força e feedback
+            if (strength <= 40) {
+                passwordStrength.className = 'password-strength password-weak';
+                feedback = 'Senha fraca';
+            } else if (strength <= 80) {
+                passwordStrength.className = 'password-strength password-medium';
+                feedback = 'Senha média';
+            } else {
+                passwordStrength.className = 'password-strength password-strong';
+                feedback = 'Senha forte';
+            }
+            
+            passwordFeedback.textContent = feedback;
+        }
+
+        function checkPasswordMatch() {
+            if (confirmarSenhaInput.value !== senhaInput.value) {
+                passwordMatch.textContent = 'As senhas não coincidem';
+                passwordMatch.style.color = 'var(--danger-color)';
+                return false;
+            } else {
+                passwordMatch.textContent = 'As senhas coincidem';
+                passwordMatch.style.color = 'var(--success-color)';
+                return true;
+            }
+        }
+
+        function validateSection(sectionNumber) {
+            let isValid = true;
+            const section = document.getElementById(`section-${sectionNumber}`);
+            const requiredInputs = section.querySelectorAll('[required]');
+            
+            requiredInputs.forEach(input => {
+                if (!input.value.trim()) {
+                    input.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    input.classList.remove('is-invalid');
+                }
+            });
+            
+            // Validações específicas por seção
+            if (sectionNumber === 1) {
+                const email = document.getElementById('email');
+                if (email.value && !isValidEmail(email.value)) {
+                    email.classList.add('is-invalid');
+                    isValid = false;
+                }
+                
+                const dataNasc = document.getElementById('data_nascimento');
+                if (dataNasc.value) {
+                    const birthDate = new Date(dataNasc.value);
+                    const today = new Date();
+                    const minAgeDate = new Date(today.getFullYear() - 13, today.getMonth(), today.getDate());
+                    
+                    if (birthDate > minAgeDate) {
+                        dataNasc.classList.add('is-invalid');
+                        isValid = false;
+                        alert('Você deve ter pelo menos 13 anos para se registrar.');
+                    }
+                }
+            }
+            
+            if (sectionNumber === 3) {
+                if (!checkPasswordMatch()) {
+                    isValid = false;
+                }
+                
+                const termos = document.getElementById('termos_uso');
+                if (!termos.checked) {
+                                       termos.classList.add('is-invalid');
+                    isValid = false;
+                    alert('Você deve aceitar os Termos de Uso para continuar.');
+                } else {
+                    termos.classList.remove('is-invalid');
+                }
+            }
+            
+            if (!isValid) {
+                section.classList.add('shake');
+                setTimeout(() => section.classList.remove('shake'), 500);
+            }
+            
+            return isValid;
+        }
+
+        function validateForm() {
+            // Validar todas as seções
+            for (let i = 1; i <= 4; i++) {
+                if (!validateSection(i)) {
+                    goToSection(i);
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        function isValidEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function fillReviewSection() {
+            // Preencher a seção de revisão com os dados do formulário
+            document.getElementById('review-tipo').textContent = document.getElementById('tipo_usuario').options[document.getElementById('tipo_usuario').selectedIndex].text;
+            document.getElementById('review-nome').textContent = document.getElementById('nome').value;
+            document.getElementById('review-username').textContent = document.getElementById('nome_utilizador').value;
+            document.getElementById('review-email').textContent = document.getElementById('email').value;
+            document.getElementById('review-data').textContent = document.getElementById('data_nascimento').value;
+            document.getElementById('review-genero').textContent = document.getElementById('genero').options[document.getElementById('genero').selectedIndex].text;
+            document.getElementById('review-pais').textContent = document.getElementById('pais').options[document.getElementById('pais').selectedIndex].text;
+            document.getElementById('review-provincia').textContent = document.getElementById('provincia').value;
+            document.getElementById('review-cidade').textContent = document.getElementById('cidade').value;
+            document.getElementById('review-bairro').textContent = document.getElementById('bairro').value;
+            
+            // Mostrar tipo de carta apenas se for motorista
+            const tipoUsuarioValue = document.getElementById('tipo_usuario').value;
+            if (tipoUsuarioValue === 'motorista') {
+                document.getElementById('review-carta').style.display = 'block';
+                document.getElementById('review-tipo-carta').textContent = document.getElementById('tipo_carta').options[document.getElementById('tipo_carta').selectedIndex].text;
+            } else {
+                document.getElementById('review-carta').style.display = 'none';
+            }
+        }
+
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const icon = input.nextElementSibling.querySelector('i');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        // Inicializar selects de localização
+        updateProvinces();
+    </script>
+</body>
+</html>
